@@ -116,7 +116,7 @@ export default function Home() {
         <Reveal delay={0.1}>
           <Photo
             name="emergency"
-            src="/images/gettyimages-1331772907-612x612.jpg"
+            src="/images/water-emer.jpg"
             alt="Water running from a tap"
             className="zoom"
           />

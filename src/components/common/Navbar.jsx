@@ -6,6 +6,8 @@ import Logo from './Logo.jsx'
 import Button from './Button.jsx'
 import { nav } from '../../data/siteContent.js'
 
+const headerNav = nav.filter((n) => n.to !== '/open-positions' && n.to !== '/contact')
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -24,7 +26,7 @@ export default function Navbar() {
       <div className="nav__bar">
         <Logo light />
         <nav className="nav__links" aria-label="Primary">
-          {nav.map((n) => (
+          {headerNav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'} className="nav__link">{n.label}</NavLink>
           ))}
         </nav>
@@ -37,7 +39,7 @@ export default function Navbar() {
         {open && (
           <motion.div className="drawer" initial={{ opacity: 0, y: -12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.25 }}>
             <nav aria-label="Mobile">
-              {nav.map((n) => (<NavLink key={n.to} to={n.to} end={n.to === '/'} className="drawer__link">{n.label}</NavLink>))}
+              {headerNav.map((n) => (<NavLink key={n.to} to={n.to} end={n.to === '/'} className="drawer__link">{n.label}</NavLink>))}
             </nav>
             <Button to="/contact" variant="aqua" icon={false}>Request service</Button>
           </motion.div>
