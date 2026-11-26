@@ -343,6 +343,158 @@ p {
     transform: scaleX(1)
 }
 
+/* Navbar More Dropdown */
+.nav__more {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav__more-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .8);
+    position: relative;
+    padding: 6px 0;
+    transition: color .2s var(--ease);
+}
+
+.nav__more-btn:hover,
+.nav__more-btn.active,
+.nav__more-btn.open {
+    color: var(--white);
+}
+
+.nav__more-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--aqua);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s var(--ease);
+}
+
+.nav__more-btn:hover::after,
+.nav__more-btn.active::after,
+.nav__more-btn.open::after {
+    transform: scaleX(1);
+}
+
+.nav__arrow {
+    transition: transform .3s var(--ease);
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.nav__arrow--open {
+    transform: rotate(180deg);
+}
+
+.nav__dropdown {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: 0;
+    min-width: 230px;
+    background: rgba(18, 40, 61, .98);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(169, 214, 210, .22);
+    border-radius: 4px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .45), 0 2px 8px rgba(0, 0, 0, .25);
+    padding: 8px 0;
+    z-index: 105;
+    display: flex;
+    flex-direction: column;
+}
+
+.nav__dropdown::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 0;
+    right: 0;
+    height: 14px;
+}
+
+.nav__dropdown-item {
+    display: block;
+    padding: 12px 20px;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .82);
+    text-decoration: none;
+    transition: background .2s var(--ease), color .2s var(--ease), padding-left .2s var(--ease);
+    white-space: nowrap;
+    text-align: left;
+}
+
+.nav__dropdown-item:hover,
+.nav__dropdown-item.active {
+    background: rgba(169, 214, 210, .12);
+    color: var(--white);
+    padding-left: 24px;
+}
+
+.nav__dropdown-item.active {
+    color: var(--aqua);
+}
+
+/* Mobile Drawer More Accordion */
+.drawer__more {
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer__more-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.drawer__arrow {
+    transition: transform .3s var(--ease);
+    color: rgba(255, 255, 255, .7);
+}
+
+.drawer__arrow--open {
+    transform: rotate(180deg);
+}
+
+.drawer__submenu {
+    display: flex;
+    flex-direction: column;
+    padding-left: 18px;
+    background: rgba(255, 255, 255, .03);
+}
+
+.drawer__sublink {
+    font: 400 clamp(20px, 5.5vw, 26px)/1 var(--serif);
+    text-decoration: none;
+    color: rgba(255, 255, 255, .82);
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    transition: color .2s var(--ease);
+}
+
+.drawer__sublink:hover,
+.drawer__sublink.active {
+    color: var(--aqua);
+}
+
 .nav .btn {
     padding: 13px 20px
 }
