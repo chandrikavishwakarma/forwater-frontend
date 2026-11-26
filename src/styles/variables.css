@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --navy: #12283D; --navy-2: #19364B; --soft: #F8FAF9; --grey: #F0F3F2;
+  --aqua: #A9D6D2; --slate: #788994; --white: #FFFFFF; --ink: #12283D;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --wrap: 1240px; --gutter: clamp(20px, 5vw, 64px);
+  --sec: clamp(72px, 10vw, 150px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --nav-h: 76px;
+}

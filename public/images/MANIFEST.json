@@ -1,0 +1,202 @@
+[
+  {
+    "category": "logos",
+    "sourceFilename": "4477a2_1df4c20e8a1b449389f8903f59ca2869~mv2.png",
+    "destFilename": "logo-primary-4477a2_1df4c20e8a1b449389f8903f59ca2869.png",
+    "description": "Official primary ForWater / Contoocook Artesian Well Co. logo (transparent PNG)",
+    "sizeBytes": 145852,
+    "sizeFormatted": "142.4 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/logos/logo-primary-4477a2_1df4c20e8a1b449389f8903f59ca2869.png"
+  },
+  {
+    "category": "logos",
+    "sourceFilename": "4477a2_4f5c3d5fa2eb4653b86e1bc90efeea9f~mv2_d_1384_1413_s_2.png",
+    "destFilename": "badge-since-1936-4477a2_4f5c3d5fa2eb4653b86e1bc90efeea9f.png",
+    "description": "Official round seal badge logo (\"Serving NH Since 1936\", 1384x1413 transparent PNG)",
+    "sizeBytes": 3314093,
+    "sizeFormatted": "3236.4 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/logos/badge-since-1936-4477a2_4f5c3d5fa2eb4653b86e1bc90efeea9f.png"
+  },
+  {
+    "category": "logos",
+    "sourceFilename": "4477a2_66698e63837b4068be48df8c5653fafd~mv2.png",
+    "destFilename": "favicon-icon-4477a2_66698e63837b4068be48df8c5653fafd.png",
+    "description": "Official web app icon / favicon logo mark (transparent PNG)",
+    "sizeBytes": 46786,
+    "sizeFormatted": "45.7 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/logos/favicon-icon-4477a2_66698e63837b4068be48df8c5653fafd.png"
+  },
+  {
+    "category": "logos",
+    "sourceFilename": "e0678ef25486466ba65ef6ad47b559e1.png",
+    "destFilename": "phone-icon-e0678ef25486466ba65ef6ad47b559e1.png",
+    "description": "Header & footer phone icon",
+    "sizeBytes": 2795,
+    "sizeFormatted": "2.7 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/logos/phone-icon-e0678ef25486466ba65ef6ad47b559e1.png"
+  },
+  {
+    "category": "banners",
+    "sourceFilename": "4477a2_974e9c5f826240208e2acc81a9803d9f~mv2.png",
+    "destFilename": "banner-emergency-call-4477a2_974e9c5f826240208e2acc81a9803d9f.png",
+    "description": "Emergency \"No Water? No Pressure? Call Us\" service banner (1375x368)",
+    "sizeBytes": 37090,
+    "sizeFormatted": "36.2 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/banners/banner-emergency-call-4477a2_974e9c5f826240208e2acc81a9803d9f.png"
+  },
+  {
+    "category": "gallery",
+    "sourceFilename": "4477a2_e3d3fc2ad2854656b1a4f5dd684f0301~mv2_d_4774_3182_s_4_2.jpg",
+    "destFilename": "hero-drilling-rig-field-4477a2_e3d3fc2ad2854656b1a4f5dd684f0301.jpg",
+    "description": "Ultra HD company drilling rig in field (4774x3182, 3.4 MB)",
+    "sizeBytes": 3879738,
+    "sizeFormatted": "3788.8 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/gallery/hero-drilling-rig-field-4477a2_e3d3fc2ad2854656b1a4f5dd684f0301.jpg"
+  },
+  {
+    "category": "gallery",
+    "sourceFilename": "4477a2_ff049ec7828c447bb9862742597f800e~mv2_d_4951_3300_s_4_2.jpg",
+    "destFilename": "equipment-drilling-rig-mast-4477a2_ff049ec7828c447bb9862742597f800e.jpg",
+    "description": "Ultra HD drilling rig mast on active jobsite (4951x3300, 3.1 MB)",
+    "sizeBytes": 4170104,
+    "sizeFormatted": "4072.4 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/gallery/equipment-drilling-rig-mast-4477a2_ff049ec7828c447bb9862742597f800e.jpg"
+  },
+  {
+    "category": "gallery",
+    "sourceFilename": "4477a2_786a93ebd4434e8083b457e27d79af28~mv2_d_5262_3508_s_4_2.jpg",
+    "destFilename": "drill-truck-and-crew-4477a2_786a93ebd4434e8083b457e27d79af28.jpg",
+    "description": "Ultra HD drilling rig truck and field crew on site (5262x3508, 4.8 MB)",
+    "sizeBytes": 4825604,
+    "sizeFormatted": "4712.5 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/gallery/drill-truck-and-crew-4477a2_786a93ebd4434e8083b457e27d79af28.jpg"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_8dfbe63f5dff40fab7d4fafc1feb4d61~mv2.png",
+    "destFilename": "service-icon-well-drilling-4477a2_8dfbe63f5dff40fab7d4fafc1feb4d61.png",
+    "description": "Service icon: Well Drilling (transparent PNG)",
+    "sizeBytes": 17770,
+    "sizeFormatted": "17.4 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/services/service-icon-well-drilling-4477a2_8dfbe63f5dff40fab7d4fafc1feb4d61.png"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_9682bab8939643e9bc02648c02c429c9~mv2.png",
+    "destFilename": "service-icon-pump-systems-4477a2_9682bab8939643e9bc02648c02c429c9.png",
+    "description": "Service icon: Pump Systems & Service (transparent PNG)",
+    "sizeBytes": 9988,
+    "sizeFormatted": "9.8 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/services/service-icon-pump-systems-4477a2_9682bab8939643e9bc02648c02c429c9.png"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_0102df9ddcf34c55bccd833b66234814~mv2.png",
+    "destFilename": "service-icon-hydrofracturing-4477a2_0102df9ddcf34c55bccd833b66234814.png",
+    "description": "Service icon: Hydrofracturing / Yield Increase (transparent PNG)",
+    "sizeBytes": 12686,
+    "sizeFormatted": "12.4 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/services/service-icon-hydrofracturing-4477a2_0102df9ddcf34c55bccd833b66234814.png"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_4dc4e117db854e538f9ca93255e226bc~mv2.png",
+    "destFilename": "service-icon-water-filtration-4477a2_4dc4e117db854e538f9ca93255e226bc.png",
+    "description": "Service icon: Water Testing & Filtration (transparent PNG)",
+    "sizeBytes": 10933,
+    "sizeFormatted": "10.7 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/services/service-icon-water-filtration-4477a2_4dc4e117db854e538f9ca93255e226bc.png"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_2f87334de141411cb34988fef842b37b~mv2.png",
+    "destFilename": "diagram-artesian-well-aquifer-4477a2_2f87334de141411cb34988fef842b37b.png",
+    "description": "Artesian well geological cross-section diagram (transparent PNG)",
+    "sizeBytes": 28401,
+    "sizeFormatted": "27.7 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/services/diagram-artesian-well-aquifer-4477a2_2f87334de141411cb34988fef842b37b.png"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_040293b084e34c7694beb76b0532cf95~mv2.png",
+    "destFilename": "equipment-submersible-pump-system-4477a2_040293b084e34c7694beb76b0532cf95.png",
+    "description": "Submersible well pump & pressure tank system (1048x853 PNG)",
+    "sizeBytes": 1261645,
+    "sizeFormatted": "1232.1 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/services/equipment-submersible-pump-system-4477a2_040293b084e34c7694beb76b0532cf95.png"
+  },
+  {
+    "category": "services",
+    "sourceFilename": "4477a2_7e17dbd8b1bc43619a551475ba6a798d~mv2.jpg",
+    "destFilename": "water-testing-filtration-sample-4477a2_7e17dbd8b1bc43619a551475ba6a798d.jpg",
+    "description": "Water testing sample & filtration system photo",
+    "sizeBytes": 723634,
+    "sizeFormatted": "706.7 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/services/water-testing-filtration-sample-4477a2_7e17dbd8b1bc43619a551475ba6a798d.jpg"
+  },
+  {
+    "category": "history",
+    "sourceFilename": "4477a2_116d9ffbc054437d9c86736f8217b576~mv2_d_2134_1376_s_2.jpg",
+    "destFilename": "history-vintage-crew-truck-1936-4477a2_116d9ffbc054437d9c86736f8217b576.jpg",
+    "description": "Historical company photograph: Vintage drilling rig truck and crew (2134x1376, 1.1 MB)",
+    "sizeBytes": 1105340,
+    "sizeFormatted": "1079.4 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/history/history-vintage-crew-truck-1936-4477a2_116d9ffbc054437d9c86736f8217b576.jpg"
+  },
+  {
+    "category": "history",
+    "sourceFilename": "4477a2_7a98e001fa864e0db7501ec975f6cc55~mv2.jpg",
+    "destFilename": "history-cable-tool-drilling-4477a2_7a98e001fa864e0db7501ec975f6cc55.jpg",
+    "description": "Historical archive photograph: Cable tool well drilling",
+    "sizeBytes": 151136,
+    "sizeFormatted": "147.6 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/history/history-cable-tool-drilling-4477a2_7a98e001fa864e0db7501ec975f6cc55.jpg"
+  },
+  {
+    "category": "history",
+    "sourceFilename": "4477a2_2a9c1520b976472e999786cd57281b20~mv2.jpg",
+    "destFilename": "history-early-drilling-operations-4477a2_2a9c1520b976472e999786cd57281b20.jpg",
+    "description": "Historical archive photograph: Early well drilling operations",
+    "sizeBytes": 269106,
+    "sizeFormatted": "262.8 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/history/history-early-drilling-operations-4477a2_2a9c1520b976472e999786cd57281b20.jpg"
+  },
+  {
+    "category": "history",
+    "sourceFilename": "4477a2_9614613a9d4740f588f8f0b0ff4c67f7~mv2.jpg",
+    "destFilename": "history-early-crew-truck-4477a2_9614613a9d4740f588f8f0b0ff4c67f7.jpg",
+    "description": "Historical archive photograph: Early company truck and drillers",
+    "sizeBytes": 101634,
+    "sizeFormatted": "99.3 KB",
+    "contentType": "image/jpeg",
+    "relativePath": "public/images/history/history-early-crew-truck-4477a2_9614613a9d4740f588f8f0b0ff4c67f7.jpg"
+  },
+  {
+    "category": "history",
+    "sourceFilename": "4477a2_c9f7409bded447779d2fcf9612cdeb86~mv2.png",
+    "destFilename": "history-archival-document-4477a2_c9f7409bded447779d2fcf9612cdeb86.png",
+    "description": "Historical archive document: Founding newspaper article clipping",
+    "sizeBytes": 63381,
+    "sizeFormatted": "61.9 KB",
+    "contentType": "image/png",
+    "relativePath": "public/images/history/history-archival-document-4477a2_c9f7409bded447779d2fcf9612cdeb86.png"
+  }
+]

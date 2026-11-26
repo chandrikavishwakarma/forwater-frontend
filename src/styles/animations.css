@@ -1,0 +1,140 @@
+/* Wave Animation Speed Controls (seconds per cycle) - edit these values to adjust speeds */
+:root {
+  --wave-duration-macro: 40s;
+  --wave-duration-0: 24s;
+  --wave-duration-1: 31s;
+  --wave-duration-2: 26s;
+  --wave-duration-3: 38s;
+  --wave-duration-4: 28s;
+  --wave-duration-5: 34s;
+  --wave-duration-6: 42s;
+  --wave-duration-7: 33s;
+  --wave-duration-8: 40s;
+}
+
+@keyframes drift{from{transform:translate3d(-2%,0,0)}to{transform:translate3d(2%,-1.5%,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}70%,100%{transform:scale(2.6);opacity:0}}
+
+/* Calm water wave flow pattern A: slow eastward swell */
+@keyframes wave-calm-a {
+  0%, 100% {
+    transform: translate3d(-20px, 0px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  25% {
+    transform: translate3d(-3px, -5px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  50% {
+    transform: translate3d(18px, 1px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  75% {
+    transform: translate3d(1px, 5px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+}
+
+/* Calm water wave flow pattern B: slow westward counter-current */
+@keyframes wave-calm-b {
+  0%, 100% {
+    transform: translate3d(18px, 0px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  25% {
+    transform: translate3d(2px, 5px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  50% {
+    transform: translate3d(-19px, -1px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  75% {
+    transform: translate3d(-2px, -6px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+}
+
+/* Calm water wave flow pattern C: elongated undulating surge */
+@keyframes wave-calm-c {
+  0%, 100% {
+    transform: translate3d(-24px, 2px, 0);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  30% {
+    transform: translate3d(1px, -6px, 0);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  65% {
+    transform: translate3d(22px, 2px, 0);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  85% {
+    transform: translate3d(-3px, 6px, 0);
+    animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+  }
+}
+
+/* Calm water wave flow pattern D: deep resonant aquifer roll */
+@keyframes wave-calm-d {
+  0%, 100% {
+    transform: translate3d(16px, -3px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  35% {
+    transform: translate3d(-15px, 4px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+  70% {
+    transform: translate3d(18px, 2px, 0);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  }
+}
+
+/* Individual contour wave layers */
+.contours__layer {
+  will-change: transform;
+}
+
+.contours__layer--0 {
+  animation: wave-calm-a var(--wave-duration-0, 24s) infinite;
+  animation-delay: -6s;
+}
+.contours__layer--1 {
+  animation: wave-calm-b var(--wave-duration-1, 31s) infinite;
+  animation-delay: -14s;
+}
+.contours__layer--2 {
+  animation: wave-calm-c var(--wave-duration-2, 26s) infinite;
+  animation-delay: -19s;
+}
+.contours__layer--3 {
+  animation: wave-calm-d var(--wave-duration-3, 38s) infinite;
+  animation-delay: -8s;
+}
+.contours__layer--4 {
+  animation: wave-calm-a var(--wave-duration-4, 28s) infinite;
+  animation-delay: -17s;
+}
+.contours__layer--5 {
+  animation: wave-calm-b var(--wave-duration-5, 34s) infinite;
+  animation-delay: -23s;
+}
+.contours__layer--6 {
+  animation: wave-calm-c var(--wave-duration-6, 42s) infinite;
+  animation-delay: -11s;
+}
+.contours__layer--7 {
+  animation: wave-calm-d var(--wave-duration-7, 33s) infinite;
+  animation-delay: -27s;
+}
+.contours__layer--8 {
+  animation: wave-calm-a var(--wave-duration-8, 40s) infinite;
+  animation-delay: -32s;
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .contours__g, .contours__layer, .contours__line{animation:none!important;transform:none!important}
+}
