@@ -10,6 +10,25 @@ import Contours from '../components/animations/Contours.jsx'
 import { useScrollDirection } from '../components/animations/scrollDirection.js'
 import { company, services, reasons } from '../data/siteContent.js'
 
+const proudMembers = [
+  {
+    src: '/images/services/service-icon-well-drilling-4477a2_8dfbe63f5dff40fab7d4fafc1feb4d61.png',
+    alt: 'Well drilling service emblem'
+  },
+  {
+    src: '/images/services/service-icon-hydrofracturing-4477a2_0102df9ddcf34c55bccd833b66234814.png',
+    alt: 'Hydrofracturing service emblem'
+  },
+  {
+    src: '/images/services/service-icon-pump-systems-4477a2_9682bab8939643e9bc02648c02c429c9.png',
+    alt: 'Pump systems service emblem'
+  },
+  {
+    src: '/images/services/service-icon-water-filtration-4477a2_4dc4e117db854e538f9ca93255e226bc.png',
+    alt: 'Water filtration service emblem'
+  }
+]
+
 export default function Home() {
   const reduce = useReducedMotion()
   const heroRef = useRef(null)
@@ -57,7 +76,7 @@ export default function Home() {
             <div className="stack">
               <Photo
                 name="intro-main"
-                src="/images/gallery/drill-truck-and-crew-4477a2_786a93ebd4434e8083b457e27d79af28.jpg"
+                src="/images/gallery/Gemini_Generated_Image_nm8gh5nm8gh5nm8g.png"
                 alt="Contoocook Artesian Well Co. drill truck and field crew on an active job site"
                 className="a"
               />
@@ -157,26 +176,42 @@ export default function Home() {
 
       {/* Service area */}
       <section className="sec">
-        <div className="wrap area">
-          <Reveal>
-            <div className="area__map" aria-hidden="true">
-              <img
-                src="/images/map2.jpg"
-                alt="Service area map"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
-              />
-              <svg viewBox="0 0 400 400">
-                <circle className="pin" cx="205" cy="225" r="9" fill="#A9D6D2" fillOpacity=".5" />
-                <circle cx="205" cy="225" r="5" fill="#A9D6D2" />
-                <text x="222" y="229" fill="#fff" fontSize="14" fontFamily="Lato, sans-serif">Henniker</text>
-              </svg>
+        <div className="wrap">
+          <div className="area">
+            <Reveal>
+              <div className="area__map" aria-hidden="true">
+                <img
+                  src="/images/map2.jpg"
+                  alt="Service area map"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
+                />
+                <svg viewBox="0 0 400 400">
+                  <circle className="pin" cx="205" cy="225" r="9" fill="#A9D6D2" fillOpacity=".5" />
+                  <circle cx="205" cy="225" r="5" fill="#A9D6D2" />
+                  <text x="222" y="229" fill="#fff" fontSize="14" fontFamily="Lato, sans-serif">Henniker</text>
+                </svg>
+              </div>
+            </Reveal>
+            <Reveal className="copy" delay={0.1}>
+              <p className="eyebrow">Service area</p>
+              <h2 className="h-lg">Serving New Hampshire.</h2>
+              <p className="lead" style={{ marginTop: 22 }}>{company.serviceArea}, from our base in Henniker. Not sure whether we cover your town? Ask us.</p>
+              <div className="btn-row"><Button to="/contact" variant="solid">Check your location</Button></div>
+            </Reveal>
+          </div>
+
+          {/* Second row: PROUD MEMBERS feature centered across full container width */}
+          <Reveal delay={0.15}>
+            <div className="proud-members">
+              <h3 className="proud-members__title">PROUD MEMBERS</h3>
+              <div className="proud-members__grid">
+                {proudMembers.map((m, i) => (
+                  <div key={i} className="proud-members__item">
+                    <img src={m.src} alt={m.alt} loading="lazy" decoding="async" />
+                  </div>
+                ))}
+              </div>
             </div>
-          </Reveal>
-          <Reveal className="copy" delay={0.1}>
-            <p className="eyebrow">Service area</p>
-            <h2 className="h-lg">Serving New Hampshire.</h2>
-            <p className="lead" style={{ marginTop: 22 }}>{company.serviceArea}, from our base in Henniker. Not sure whether we cover your town? Ask us.</p>
-            <div className="btn-row"><Button to="/contact" variant="solid">Check your location</Button></div>
           </Reveal>
         </div>
       </section>

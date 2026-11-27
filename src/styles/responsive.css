@@ -1,5 +1,6 @@
 @media (max-width:1100px){
   .footer__grid{grid-template-columns:1fr 1fr}
+  .contact-info-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:1200px){
   .nav__bar{gap:clamp(16px,2vw,32px)}
@@ -15,7 +16,7 @@
 }
 @media (max-width:860px){
   body{font-size:16px}
-  .split,.split--flip,.area,.reasons,.svc-block,.emg,.contact{grid-template-columns:1fr}
+  .split,.split--flip,.split--rev,.area,.reasons,.svc-block,.emg,.contact{grid-template-columns:1fr}
   .split--flip>:first-child,.svc-block:nth-child(even) .photo{order:0}
   .stack{margin-bottom:12%}
   .stack .photo.b{right:-2%}
@@ -29,6 +30,12 @@
   .contact__form{padding-top:56px}
   .form__row{grid-template-columns:1fr}
   .btn-row .btn{flex:1 1 100%;justify-content:space-between;padding:18px 22px}
+  .contact-info-grid,.service-hours-grid{grid-template-columns:1fr}
+  .emergency-contact-grid{grid-template-columns:1fr;gap:40px}
+  .emergency-call-highlight{flex-direction:column;align-items:flex-start}
+  .proud-members{margin-top:36px}
+  .proud-members__grid{grid-template-columns:repeat(2,1fr);gap:12px;max-width:500px}
+  .proud-members__item{height:64px}
   .hero__meta{margin-top:28px}
   .phero .anchor-year{transform:none}
   .footer__grid{grid-template-columns:1fr}
