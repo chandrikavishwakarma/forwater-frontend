@@ -1,13 +1,10 @@
 import { Link } from 'react-router-dom'
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import { useRef } from 'react'
 import Seo from '../components/common/Seo.jsx'
 import Photo from '../components/common/Photo.jsx'
 import Button from '../components/common/Button.jsx'
 import Reveal from '../components/animations/Reveal.jsx'
 import Contours from '../components/animations/Contours.jsx'
-import { useScrollDirection } from '../components/animations/scrollDirection.js'
 import { company, services, reasons } from '../data/siteContent.js'
 
 const proudMembers = [
@@ -30,42 +27,31 @@ const proudMembers = [
 ]
 
 export default function Home() {
-  const reduce = useReducedMotion()
-  const heroRef = useRef(null)
-  const dir = useScrollDirection()
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', reduce ? '0%' : '12%'])
-  const a = (i) => (reduce ? {} : {
-    initial: { opacity: 0, y: dir === 'down' ? -26 : 26 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.85, delay: 0.12 + i * 0.1, ease: [0.22, 1, 0.36, 1] }
-  })
-
   return (
     <>
       <Seo title="Well Drilling & Pump Services in New Hampshire" description={company.description} />
 
-      {/* Hero: the one orchestrated moment on the page */}
-      <section className="hero" ref={heroRef} style={{ backgroundImage: "url('/images/david-becker-rrfdqjJWwmU-unsplash.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 45%', backgroundRepeat: 'no-repeat' }}>
-        <motion.div className="hero__img" style={{ y, backgroundImage: "url('/images/david-becker-rrfdqjJWwmU-unsplash.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 45%', backgroundRepeat: 'no-repeat' }} initial={reduce ? false : { scale: 1.08, opacity: 0.6 }} animate={{ scale: 1, opacity: 1 }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }}>
-          <div className="photo" style={{ height: '100%', width: '100%' }}>
-            <img src="/images/david-becker-rrfdqjJWwmU-unsplash.jpg" alt="Water surface ripples" loading="eager" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 45%' }} />
+      {/* Hero */}
+      <section className="hero" style={{ backgroundImage: "url('/images/david-becker-rrfdqjJWwmU-unsplash.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 45%', backgroundRepeat: 'no-repeat' }}>
+        <div className="hero__img" style={{ backgroundImage: "url('/images/david-becker-rrfdqjJWwmU-unsplash.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 45%', backgroundRepeat: 'no-repeat' }}>
+          <div className="photo" style={{ height: '100%', width: '100%', background: 'transparent' }}>
+            <img src="/images/david-becker-rrfdqjJWwmU-unsplash.jpg" alt="Water surface ripples" loading="eager" decoding="sync" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 45%' }} />
           </div>
-        </motion.div>
+        </div>
         <div className="wrap hero__in">
-          <motion.h1 className="h-xl" {...a(0)}>
+          <h1 className="h-xl">
             Reliable<br />water, built on<br />experience.
-          </motion.h1>
-          <motion.p className="lead" {...a(1)}>Well drilling, pump systems and dependable service to keep your water flowing across New Hampshire.</motion.p>
-          <motion.div className="btn-row" {...a(2)}>
+          </h1>
+          <p className="lead">Well drilling, pump systems and dependable service to keep your water flowing across New Hampshire.</p>
+          <div className="btn-row">
             <Button to="/services" variant="aqua">Explore our services</Button>
             <Button to="/contact" variant="ghost">Request service</Button>
-          </motion.div>
-          <motion.div className="hero__meta" {...a(3)}>
+          </div>
+          <div className="hero__meta">
             <span><b>Henniker, NH</b>Our home base</span>
             <span><b>Since {company.founded}</b>Serving New Hampshire</span>
             <span><b>{company.phone}</b>Call us directly</span>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -207,7 +193,7 @@ export default function Home() {
               <div className="proud-members__grid">
                 {proudMembers.map((m, i) => (
                   <div key={i} className="proud-members__item">
-                    <img src={m.src} alt={m.alt} loading="lazy" decoding="async" />
+                    <img src={m.src} alt={m.alt} loading="eager" decoding="sync" />
                   </div>
                 ))}
               </div>

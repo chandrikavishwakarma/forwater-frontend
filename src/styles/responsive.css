@@ -7,6 +7,9 @@
   .nav__links{gap:clamp(12px,1.8vw,26px)}
   .nav .btn{padding:12px clamp(14px,1.5vw,20px)}
 }
+@media (max-width:767px){
+  .pdf-grid{grid-template-columns:1fr}
+}
 @media (max-width:768px){
   .nav__links,.nav__cta{display:none}
   .nav__toggle{display:block}

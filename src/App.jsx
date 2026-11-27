@@ -1,9 +1,8 @@
-import { Suspense, lazy, useEffect } from 'react'
+import { Suspense, lazy, useLayoutEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/common/Navbar.jsx'
 import Footer from './components/common/Footer.jsx'
 import Loader from './components/common/Loader.jsx'
-import { resetScrollDirection } from './components/animations/scrollDirection.js'
 import Home from './pages/Home.jsx'
 const Services = lazy(() => import('./pages/Services.jsx'))
 const Emergency = lazy(() => import('./pages/Emergency.jsx'))
@@ -15,9 +14,8 @@ const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => {
-    window.scrollTo(0, 0)
-    resetScrollDirection()
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
   }, [pathname])
   return null
 }

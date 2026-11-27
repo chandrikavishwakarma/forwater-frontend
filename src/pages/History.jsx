@@ -9,7 +9,7 @@ export default function History() {
   return (
     <>
       <Seo title="Our History" description={`Contoocook Artesian Well Company is a family-owned New Hampshire well company serving the region since ${company.founded}.`} />
-      
+
       {/* 1. Page Hero */}
       <section className="phero">
         <Contours />
@@ -150,9 +150,9 @@ export default function History() {
             <h2 className="h-lg">The story so far.</h2>
             <div className="tl" style={{ marginTop: 40 }}>
               <Reveal delay={0.06}><div className="tl__item"><h3>{company.founded}</h3><p className="lead">The company begins serving water needs in the Contoocook area of New Hampshire.</p></div></Reveal>
-              <Reveal delay={0.14}><div className="tl__item tl__item--pending"><h3>More chapters to come</h3><p className="lead">Ownership changes, equipment, landmark projects and milestones will be added here as the company supplies and confirms them.</p></div></Reveal>
+              <Reveal delay={0.14}><div className="tl__item tl__item--pending"><h3>A Legacy That Continues</h3><p className=''>Every generation brings new experiences, new challenges, and new milestones. Our commitment remains the same: dependable water well services, quality workmanship, and old-fashioned customer care.</p></div></Reveal>
             </div>
-            <p className="note" style={{ marginTop: 8 }}>Content note for the team: add confirmed dates, names and photographs in <code>src/pages/History.jsx</code>.</p>
+            <p className="note" style={{ marginTop: 8 }}>Our Heritage, Our Promise</p>
           </Reveal>
           <Reveal>
             <Photo

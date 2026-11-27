@@ -134,7 +134,72 @@
   animation-delay: -32s;
 }
 
+/* Phase 1: Homepage Hero upward text, CTA & metadata entrance */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--hero-y, 14px), 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero__in h1 {
+  --hero-y: 16px;
+  animation: hero-rise 550ms var(--ease) 0ms backwards;
+}
+
+.hero__in .lead {
+  --hero-y: 14px;
+  animation: hero-rise 550ms var(--ease) 75ms backwards;
+}
+
+.hero__in .btn-row > :nth-child(1) {
+  --hero-y: 12px;
+  animation: hero-rise 500ms var(--ease) 140ms backwards;
+}
+
+.hero__in .btn-row > :nth-child(2) {
+  --hero-y: 12px;
+  animation: hero-rise 500ms var(--ease) 195ms backwards;
+}
+
+.hero__in .hero__meta {
+  --hero-y: 12px;
+  animation: hero-rise 550ms var(--ease) 240ms backwards;
+}
+
+@media (max-width: 768px) {
+  .hero__in h1 {
+    --hero-y: 12px;
+    animation-duration: 500ms;
+  }
+  .hero__in .lead {
+    --hero-y: 12px;
+    animation-delay: 60ms;
+    animation-duration: 500ms;
+  }
+  .hero__in .btn-row > :nth-child(1) {
+    --hero-y: 10px;
+    animation-delay: 110ms;
+    animation-duration: 460ms;
+  }
+  .hero__in .btn-row > :nth-child(2) {
+    --hero-y: 10px;
+    animation-delay: 155ms;
+    animation-duration: 460ms;
+  }
+  .hero__in .hero__meta {
+    --hero-y: 10px;
+    animation-delay: 195ms;
+    animation-duration: 500ms;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .contours__g, .contours__layer, .contours__line{animation:none!important;transform:none!important}
+  .hero__in h1, .hero__in .lead, .hero__in .btn-row > *, .hero__in .hero__meta{animation:none!important;opacity:1!important;transform:none!important}
 }

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { IMG } from '../../data/images.js'
 
-// Renders /images/<name>.jpg lazily; falls back to a branded placeholder if missing.
-export default function Photo({ name, alt, eager = false, className = '', ratio, src, imgStyle, style }) {
+// Renders /images/<name>.jpg eagerly to prevent late scroll-in flashes; falls back to a branded placeholder if missing.
+export default function Photo({ name, alt, eager = true, className = '', ratio, src, imgStyle, style }) {
   const [failed, setFailed] = useState(false)
   const imageSrc = src || IMG(name)
   return (
@@ -17,7 +17,14 @@ export default function Photo({ name, alt, eager = false, className = '', ratio,
           <span>Photograph: {name || 'photo'}</span>
         </div>
       ) : (
-        <img src={imageSrc} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={imgStyle} onError={() => setFailed(true)} />
+        <img
+          src={imageSrc}
+          alt={alt}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="sync"
+          style={imgStyle}
+          onError={() => setFailed(true)}
+        />
       )}
     </div>
   )
