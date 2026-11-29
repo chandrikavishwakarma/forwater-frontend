@@ -83,6 +83,16 @@ export default function Resources() {
       <Seo title="Resources" description="Helpful starting points for New Hampshire well owners: free troubleshooting guides, use and care manuals, our services, and who to call when water stops." />
       <section className="phero">
         <Contours />
+        <video
+          className="hero__video"
+          src="/landing.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="wrap">
           <Reveal y={30}>
             <p className="eyebrow">Resources</p>

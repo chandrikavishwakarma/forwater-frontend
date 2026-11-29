@@ -32,11 +32,18 @@ export default function Home() {
       <Seo title="Well Drilling & Pump Services in New Hampshire" description={company.description} />
 
       {/* Hero */}
-      <section className="hero" style={{ backgroundImage: "url('/images/david-becker-rrfdqjJWwmU-unsplash.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 45%', backgroundRepeat: 'no-repeat' }}>
-        <div className="hero__img" style={{ backgroundImage: "url('/images/david-becker-rrfdqjJWwmU-unsplash.jpg')", backgroundSize: 'cover', backgroundPosition: 'center 45%', backgroundRepeat: 'no-repeat' }}>
-          <div className="photo" style={{ height: '100%', width: '100%', background: 'transparent' }}>
-            <img src="/images/david-becker-rrfdqjJWwmU-unsplash.jpg" alt="Water surface ripples" loading="eager" decoding="sync" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 45%' }} />
-          </div>
+      <section className="hero">
+        <div className="hero__img">
+          <video
+            className="hero__video"
+            src="/landing.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          />
         </div>
         <div className="wrap hero__in">
           <h1 className="h-xl">
@@ -172,9 +179,9 @@ export default function Home() {
                   style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center', display: 'block' }}
                 />
                 <svg viewBox="0 0 400 400">
-                  <circle className="pin" cx="205" cy="225" r="9" fill="#A9D6D2" fillOpacity=".5" />
-                  <circle cx="205" cy="225" r="5" fill="#A9D6D2" />
-                  <text x="222" y="229" fill="#fff" fontSize="14" fontFamily="Lato, sans-serif">Henniker</text>
+                  <circle className="pin" cx="205" cy="225" r="9" fill="#A8C4D8" fillOpacity=".5" />
+                  <circle cx="205" cy="225" r="5" fill="#A8C4D8" />
+                  <text x="222" y="229" fill="#2F4A5E" fontSize="14" fontFamily="Lato, sans-serif">Henniker</text>
                 </svg>
               </div>
             </Reveal>

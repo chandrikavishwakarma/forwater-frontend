@@ -8,6 +8,16 @@ export default function NotFound() {
     <section className="notfound">
       <Seo title="Page not found" description="The page you were looking for could not be found." />
       <Contours />
+      <video
+        className="hero__video"
+        src="/landing.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+      />
       <div className="wrap">
         <Reveal y={24}>
           <p className="eyebrow" style={{ justifyContent: 'center' }}>Error 404</p>

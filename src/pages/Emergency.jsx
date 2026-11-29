@@ -12,6 +12,16 @@ export default function Emergency() {
       <Seo title="No Water or Low Pressure" description="Out of water or dealing with low pressure in New Hampshire? Contoocook Artesian Well Company can help with well pump and water system problems." />
       <section className="phero">
         <Contours />
+        <video
+          className="hero__video"
+          src="/landing.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="wrap">
           <Reveal y={30}>
             <p className="eyebrow">No water or low pressure</p>

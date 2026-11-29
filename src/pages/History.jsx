@@ -13,6 +13,16 @@ export default function History() {
       {/* 1. Page Hero */}
       <section className="phero">
         <Contours />
+        <video
+          className="hero__video"
+          src="/landing.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="wrap split split--flip" style={{ alignItems: 'end' }}>
           <Reveal y={30}>
             <p className="eyebrow">Our history</p>

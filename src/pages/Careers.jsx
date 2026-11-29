@@ -14,6 +14,16 @@ export default function Careers() {
       <Seo title="Careers" description="Careers at Contoocook Artesian Well Company, a family-owned well drilling and pump service company in Henniker, New Hampshire." />
       <section className="phero">
         <Contours />
+        <video
+          className="hero__video"
+          src="/landing.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="wrap">
           <Reveal y={30}>
             <p className="eyebrow">Careers</p>

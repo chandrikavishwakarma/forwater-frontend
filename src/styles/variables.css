@@ -1,8 +1,28 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lato:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 :root {
-  --navy: #12283D; --navy-2: #19364B; --soft: #F8FAF9; --grey: #F0F3F2;
-  --aqua: #A9D6D2; --slate: #788994; --white: #FFFFFF; --ink: #12283D;
+  --ocean: #2F4A5E;
+  --seafoam: #A8C4D8;
+  --foam: #F5F6F7;
+  --gold: #A8C4D8;
+
+  --color-primary: #A8C4D8;
+  --color-text: #2F4A5E;
+  --color-text-muted: rgba(47, 74, 94, .82);
+  --color-accent: #A8C4D8;
+  --color-aqua: #A8C4D8;
+  --color-aqua-soft: #A8C4D8;
+  --color-surface: #F5F6F7;
+  --color-surface-soft: #E6DCD3;
+  --color-beige: #E6DCD3;
+  --color-beige-soft: #E6DCD3;
+  --color-sand: #A8C4D8;
+  --color-border: rgba(47, 74, 94, .16);
+  --color-border-strong: rgba(47, 74, 94, .32);
+
+  --navy: #2F4A5E; --navy-2: #A8C4D8; --soft: #E6DCD3; --grey: #F5F6F7;
+  --teal: #A8C4D8; --aqua: #A8C4D8; --sand: #E6DCD3; --beige: #E6DCD3;
+  --slate: rgba(47, 74, 94, .82); --white: #F5F6F7; --ink: #2F4A5E;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --wrap: 1240px; --gutter: clamp(20px, 5vw, 64px);

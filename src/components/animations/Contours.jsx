@@ -10,7 +10,7 @@ export default function Contours({ className = '' }) {
               className={`contours__line contours__line--${i}`}
               d={`M-100 ${90 + i * 52} C 150 ${40 + i * 52}, 350 ${150 + i * 52}, 600 ${90 + i * 52} S 1050 ${40 + i * 52}, 1300 ${100 + i * 52}`}
               fill="none"
-              stroke="#A9D6D2"
+              stroke="#A8C4D8"
               strokeOpacity={0.07 + (i % 3) * 0.05}
               strokeWidth="1"
             />

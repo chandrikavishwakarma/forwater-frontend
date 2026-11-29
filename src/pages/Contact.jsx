@@ -60,6 +60,16 @@ export default function Contact() {
       {/* 1. Page Hero & Contact Information */}
       <section className="phero contact-hero">
         <Contours />
+        <video
+          className="hero__video"
+          src="/landing.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="wrap">
           <Reveal y={26}>
             <p className="eyebrow">Contact Us</p>

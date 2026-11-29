@@ -18,6 +18,16 @@ export default function Services() {
       <Seo title="Services" description="Water well drilling, pump system installation and service, hydrofracturing, water testing and filtration, and out-of-water emergency help in New Hampshire." />
       <section className="phero">
         <Contours />
+        <video
+          className="hero__video"
+          src="/landing.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="wrap">
           <Reveal y={30}>
             <p className="eyebrow">Services</p>

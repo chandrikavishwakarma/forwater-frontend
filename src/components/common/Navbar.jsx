@@ -67,7 +67,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className={`nav ${scrolled || pathname === '/contact' ? 'nav--solid' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav--solid' : ''}`}>
       <div className="nav__bar">
         <Logo light />
         <nav className="nav__links" aria-label="Primary">
