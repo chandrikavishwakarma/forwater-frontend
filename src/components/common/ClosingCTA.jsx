@@ -12,7 +12,7 @@ export default function ClosingCTA({ topBg = '#F5F6F7' }) {
       <WaveDivider inline bg={topBg} fill="#1D3242" />
       <section className="relative overflow-hidden bg-[#1D3242] py-[clamp(80px,10vw,140px)] text-[#F5F6F7]">
         <img
-          src="/images/water-emer.jpg"
+          src="https://images.unsplash.com/photo-1527066236128-2ff79f7b9705?w=1920&auto=format&fit=crop&q=70&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
           alt="Clear running water"
           loading="lazy"
           decoding="async"
@@ -20,7 +20,7 @@ export default function ClosingCTA({ topBg = '#F5F6F7' }) {
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(29,50,66,0.92)_0%,rgba(47,74,94,0.84)_60%,rgba(29,50,66,0.95)_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,rgba(29,50,66,0.94)_0%,rgba(47,74,94,0.88)_60%,rgba(29,50,66,0.95)_100%)]"
         />
 
         <div className="relative z-10 mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
