@@ -224,6 +224,7 @@ export const siteData = {
       id: 'quote-1',
       quote:
         '[Placeholder Testimonial] Our pump failed on a Sunday evening and Contoocook had water running again before Monday morning. Honest pricing and calm, capable technicians.',
+      highlight: 'water running again before Monday morning', // [Placeholder]
       author: 'Homeowner — Henniker, NH',
       detail: 'Emergency Pump Replacement',
     },
@@ -231,6 +232,7 @@ export const siteData = {
       id: 'quote-2',
       quote:
         '[Placeholder Testimonial] As custom homebuilders in Merrimack County, we rely on ForWater because their crews show up on schedule and handle drilling through filtration cleanly.',
+      highlight: 'handle drilling through filtration cleanly', // [Placeholder]
       author: 'Local Builder — Concord, NH',
       detail: 'New Construction Wells',
     },
@@ -238,6 +240,7 @@ export const siteData = {
       id: 'quote-3',
       quote:
         '[Placeholder Testimonial] Hydrofracturing brought our sluggish well back to strong, consistent pressure without the cost of drilling a brand-new well.',
+      highlight: 'strong, consistent pressure', // [Placeholder]
       author: 'Property Owner — Hopkinton, NH',
       detail: 'Hydrofracturing & Yield Service',
     },

@@ -6,7 +6,6 @@ import Footer from './components/common/Footer.jsx'
 import Loader from './components/common/Loader.jsx'
 import LenisProvider from './components/motion/LenisProvider.jsx'
 import PageTransition from './components/motion/PageTransition.jsx'
-import RippleCursor from './components/motion/RippleCursor.jsx'
 import Home from './pages/Home.jsx'
 
 const Services = lazy(() => import('./pages/Services.jsx'))
@@ -26,7 +25,6 @@ export default function App() {
         <a className="skip" href="#main">
           Skip to content
         </a>
-        <RippleCursor />
         <Navbar />
         <main id="main">
           <AnimatePresence mode="wait">
