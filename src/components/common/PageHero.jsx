@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { ChevronRight } from 'lucide-react'
 import SplitText from '../motion/SplitText.jsx'
 import WaveDivider from '../motion/WaveDivider.jsx'
+import HeroVideo from './HeroVideo.jsx'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
 
@@ -18,8 +19,8 @@ export default function PageHero({
   const shouldReduceMotion = useReducedMotion()
 
   return (
-    <section className="relative flex min-h-[62vh] flex-col justify-end overflow-hidden bg-[#1D3242] pb-20 pt-32 text-[#F5F6F7] sm:min-h-[66vh] sm:pb-24 sm:pt-36">
-      {/* Water-textured video background with darker scrim */}
+    <section className="relative flex min-h-[62vh] flex-col justify-end overflow-hidden bg-[#E6DCD3] pb-20 pt-32 text-[#2F4A5E] sm:min-h-[66vh] sm:pb-24 sm:pt-36">
+      {/* Water-textured video background with shared Home hero light gradient */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
           initial={
@@ -33,50 +34,37 @@ export default function PageHero({
           }
           className="h-full w-full will-change-transform"
         >
-          <video
-            className="h-full w-full object-cover object-center opacity-50"
-            src="/landing.mp4"
-            poster="/images/gallery/hero-drilling-rig-field-4477a2_e3d3fc2ad2854656b1a4f5dd684f0301.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="metadata"
-            aria-hidden="true"
-          />
+          <HeroVideo className="h-full w-full object-cover object-center" />
         </motion.div>
 
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-[linear-gradient(115deg,rgba(29,50,66,0.9)_0%,rgba(47,74,94,0.75)_52%,rgba(29,50,66,0.88)_100%)]"
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-gradient" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1240px] px-[clamp(20px,5vw,64px)]">
         {/* Breadcrumb */}
         {breadcrumb.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-2 list-none p-0 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#A8C4D8]">
+            <ol className="flex flex-wrap items-center gap-2 list-none p-0 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#2F4A5E]/75">
               <li>
                 <Link
                   to="/"
-                  className="text-[#A8C4D8] no-underline transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8C4D8]"
+                  className="text-[#2F4A5E]/75 no-underline transition-colors hover:text-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                 >
                   Home
                 </Link>
               </li>
               {breadcrumb.map((item, idx) => (
                 <li key={item.label} className="inline-flex items-center gap-2">
-                  <ChevronRight size={13} aria-hidden="true" className="opacity-65" />
+                  <ChevronRight size={13} aria-hidden="true" className="opacity-60" />
                   {item.to && idx < breadcrumb.length - 1 ? (
                     <Link
                       to={item.to}
-                      className="text-[#A8C4D8] no-underline transition-colors hover:text-white"
+                      className="text-[#2F4A5E]/75 no-underline transition-colors hover:text-[#2F4A5E]"
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="text-[#F5F6F7]/90" aria-current="page">
+                    <span className="font-bold text-[#2F4A5E]" aria-current="page">
                       {item.label}
                     </span>
                   )}
@@ -96,7 +84,7 @@ export default function PageHero({
                 ? { duration: 0.3 }
                 : { duration: 0.6, delay: 0.1, ease: EASE_OUT }
             }
-            className="mb-4 flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#A8C4D8]"
+            className="mb-4 flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2F4A5E]"
           >
             <span className="h-px w-8 bg-[#A8C4D8]" aria-hidden="true" />
             <span>{eyebrow}</span>
@@ -114,7 +102,7 @@ export default function PageHero({
           duration={0.85}
           italicWord={italicWord}
           underlineWord={italicWord}
-          className="max-w-[18ch] font-serif text-[clamp(36px,5vw,72px)] font-normal leading-[1.06] tracking-[-0.015em] text-[#F5F6F7]"
+          className="max-w-[18ch] font-serif text-[clamp(36px,5vw,72px)] font-normal leading-[1.06] tracking-[-0.015em] text-[#2F4A5E]"
         />
 
         {/* Intro line */}
@@ -127,7 +115,7 @@ export default function PageHero({
                 ? { duration: 0.3 }
                 : { duration: 0.7, delay: 0.55, ease: EASE_OUT }
             }
-            className="mt-5 max-w-[54ch] font-sans text-[clamp(17px,1.5vw,20px)] leading-[1.7] text-[#F5F6F7]/85"
+            className="mt-5 max-w-[54ch] font-sans text-[clamp(17px,1.5vw,20px)] font-medium leading-[1.7] text-[#2F4A5E]"
           >
             {intro}
           </motion.p>

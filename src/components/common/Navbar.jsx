@@ -76,7 +76,6 @@ export default function Navbar() {
   }
 
   const isHome = pathname === '/'
-  const useLightNavText = !isHome && !isScrolled
   const navBaseDelay = isHome ? 1.92 : 0.08
 
   const navItemAnim = (index) =>
@@ -100,21 +99,11 @@ export default function Navbar() {
       className={`nav ${isScrolled ? 'nav--solid' : ''}`}
     >
       <div className="nav__bar">
-        <div
-          className={`inline-flex items-center transition-all duration-300 ${
-            useLightNavText ? 'rounded-xl bg-[#F5F6F7]/92 px-3 py-1 shadow-sm' : ''
-          }`}
-        >
-          <Logo light />
-        </div>
+        <Logo light />
         <nav className="nav__links" aria-label="Primary">
           {mainNav.map((n, index) => (
             <motion.div key={n.to} {...navItemAnim(index)} className="inline-flex items-center">
-              <NavLink
-                to={n.to}
-                end={n.to === '/'}
-                className={`nav__link ${useLightNavText ? '!text-[#F5F6F7]' : ''}`}
-              >
+              <NavLink to={n.to} end={n.to === '/'} className="nav__link">
                 {n.label}
               </NavLink>
             </motion.div>
@@ -130,9 +119,7 @@ export default function Navbar() {
           >
             <button
               type="button"
-              className={`nav__link nav__more-btn ${moreOpen ? 'open' : ''} ${isMoreActive ? 'active' : ''} ${
-                useLightNavText ? '!text-[#F5F6F7]' : ''
-              }`}
+              className={`nav__link nav__more-btn ${moreOpen ? 'open' : ''} ${isMoreActive ? 'active' : ''}`}
               onClick={() => setMoreOpen((prev) => !prev)}
               aria-haspopup="true"
               aria-expanded={moreOpen}
@@ -180,7 +167,7 @@ export default function Navbar() {
         </motion.div>
 
         <button
-          className={`nav__toggle ${useLightNavText ? '!text-[#F5F6F7]' : ''}`}
+          className="nav__toggle"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'}

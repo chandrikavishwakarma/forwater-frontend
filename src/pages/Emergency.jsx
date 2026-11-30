@@ -45,10 +45,10 @@ export default function Emergency() {
         <div className="flex flex-wrap items-center gap-4">
           <a
             href={company.phoneHref}
-            className="inline-flex items-center gap-3 font-serif text-[clamp(26px,3vw,38px)] text-[#F5F6F7] no-underline transition-opacity hover:opacity-85"
+            className="inline-flex items-center gap-3 font-serif text-[clamp(26px,3vw,38px)] text-[#2F4A5E] no-underline transition-opacity hover:opacity-80"
           >
-            <Phone size={22} className="text-[#A8C4D8]" aria-hidden="true" />
-            <span className="border-b border-[#A8C4D8]/60 pb-0.5">{company.phone}</span>
+            <Phone size={22} className="text-[#2F4A5E]" aria-hidden="true" />
+            <span className="border-b border-[#2F4A5E]/40 pb-0.5">{company.phone}</span>
           </a>
           <RippleButton to="/contact" variant="aqua">
             Request emergency service

@@ -4,10 +4,12 @@ import { Droplet } from 'lucide-react'
 import SplitText from '../motion/SplitText.jsx'
 import WaveDivider from '../motion/WaveDivider.jsx'
 import RippleButton from '../common/RippleButton.jsx'
+import HeroVideo from '../common/HeroVideo.jsx'
 import CountUp from '../animations/CountUp.jsx'
 import { company } from '../../data/siteContent.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
+const VIDEO_SPEED = 0.8
 
 export default function Hero() {
   const heroRef = useRef(null)
@@ -58,16 +60,9 @@ export default function Hero() {
             }
             className="h-full w-full will-change-transform"
           >
-            <video
+            <HeroVideo
+              playbackRate={VIDEO_SPEED}
               className="pointer-events-none block h-full w-full object-cover object-center"
-              src="/landing.mp4"
-              poster="/images/gallery/hero-drilling-rig-field-4477a2_e3d3fc2ad2854656b1a4f5dd684f0301.jpg"
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
             />
           </motion.div>
         </motion.div>
