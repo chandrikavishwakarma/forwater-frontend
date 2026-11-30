@@ -103,7 +103,7 @@ export default function Hero() {
         {/* Mist/white gradient scrim on the left fading to transparent on the right for crisp readability */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(245,246,247,0.88)_0%,rgba(245,246,247,0.78)_55%,rgba(230,220,211,0.90)_100%)] md:bg-[linear-gradient(90deg,rgba(245,246,247,0.88)_0%,rgba(245,246,247,0.72)_40%,rgba(168,196,216,0.24)_68%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(245,246,247,0.88)_0%,rgba(245,246,247,0.78)_55%,rgba(230,220,211,0.90)_100%)] md:bg-[linear-gradient(90deg,rgba(245,246,247,0.90)_0%,rgba(245,246,247,0.78)_46%,rgba(168,196,216,0.28)_72%,transparent_100%)]"
         />
       </div>
 

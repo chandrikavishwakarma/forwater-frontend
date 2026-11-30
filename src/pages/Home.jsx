@@ -52,7 +52,7 @@ export default function Home() {
       <WaveDivider inline bg="#F5F6F7" fill="#1D3242" flip />
 
       {/* 7. Final CTA (Dark Navy / Full-width water #1D3242) */}
-      <FinalCTA />
+      {/* <FinalCTA /> */}
     </>
   )
 }
