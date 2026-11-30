@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { CircleDot, MapPin, Phone } from 'lucide-react'
 import Seo from '../components/common/Seo.jsx'
@@ -7,6 +7,7 @@ import ClosingCTA from '../components/common/ClosingCTA.jsx'
 import RippleButton from '../components/common/RippleButton.jsx'
 import Reveal from '../components/motion/Reveal.jsx'
 import WaveDivider from '../components/motion/WaveDivider.jsx'
+import { useInViewport } from '../lib/useInViewport.js'
 import { company, emergencyChecklist } from '../data/siteContent.js'
 
 const NH_TOWNS = [
@@ -25,6 +26,8 @@ const NH_TOWNS = [
 export default function Emergency() {
   const [activeTown, setActiveTown] = useState(NH_TOWNS[0])
   const shouldReduceMotion = useReducedMotion()
+  const mapSectionRef = useRef(null)
+  const isMapVisible = useInViewport(mapSectionRef, '100px 0px')
 
   return (
     <>
@@ -45,10 +48,12 @@ export default function Emergency() {
         <div className="flex flex-wrap items-center gap-4">
           <a
             href={company.phoneHref}
-            className="inline-flex items-center gap-3 font-serif text-[clamp(26px,3vw,38px)] text-[#2F4A5E] no-underline transition-opacity hover:opacity-80"
+            className="group inline-flex items-center gap-3 font-serif text-[clamp(26px,3vw,38px)] text-[#2F4A5E] no-underline transition-colors hover:text-[#2B6285] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
           >
             <Phone size={22} className="text-[#2F4A5E]" aria-hidden="true" />
-            <span className="border-b border-[#2F4A5E]/40 pb-0.5">{company.phone}</span>
+            <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B6285] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+              {company.phone}
+            </span>
           </a>
           <RippleButton to="/contact" variant="aqua">
             Request emergency service
@@ -86,7 +91,9 @@ export default function Emergency() {
                   alt="Water flowing through pressurized pump pipe"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  className={`h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    shouldReduceMotion ? '' : 'group-hover:scale-105'
+                  }`}
                 />
                 {!shouldReduceMotion && (
                   <span
@@ -156,7 +163,7 @@ export default function Emergency() {
       <WaveDivider inline bg="#1D3242" fill="#F5F6F7" flip />
 
       {/* Interactive NH Service Area Section */}
-      <section className="bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]">
+      <section ref={mapSectionRef} className="bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]">
         <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
             <Reveal className="lg:col-span-6">
@@ -215,7 +222,7 @@ export default function Emergency() {
                     const isActive = activeTown.name === town.name
                     return (
                       <g key={town.name}>
-                        {isActive && !shouldReduceMotion && (
+                        {isActive && !shouldReduceMotion && isMapVisible && (
                           <motion.circle
                             cx={town.x}
                             cy={town.y}
@@ -266,7 +273,9 @@ export default function Emergency() {
                   alt="Water running from a tap"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                  className={`h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    shouldReduceMotion ? '' : 'group-hover:scale-105'
+                  }`}
                 />
               </div>
             </Reveal>

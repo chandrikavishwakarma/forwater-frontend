@@ -6,16 +6,53 @@ import WaveDivider from '../motion/WaveDivider.jsx'
 import RippleButton from '../common/RippleButton.jsx'
 import HeroVideo from '../common/HeroVideo.jsx'
 import CountUp from '../animations/CountUp.jsx'
+import { useInViewport } from '../../lib/useInViewport.js'
 import { company } from '../../data/siteContent.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
 const VIDEO_SPEED = 0.8
 
+function MagneticHeroWrap({ children, shouldReduceMotion, className = '' }) {
+  const wrapRef = useRef(null)
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const x = useSpring(rawX, { stiffness: 220, damping: 18 })
+  const y = useSpring(rawY, { stiffness: 220, damping: 18 })
+
+  const handleMouseMove = (e) => {
+    if (shouldReduceMotion || !wrapRef.current) return
+    const rect = wrapRef.current.getBoundingClientRect()
+    if (!rect.width || !rect.height) return
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
+    rawX.set(Math.max(-8, Math.min(8, nx * 8)))
+    rawY.set(Math.max(-8, Math.min(8, ny * 8)))
+  }
+
+  const handleMouseLeave = () => {
+    rawX.set(0)
+    rawY.set(0)
+  }
+
+  return (
+    <motion.div
+      ref={wrapRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={shouldReduceMotion ? undefined : { x, y }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
 export default function Hero() {
   const heroRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
+  const isVisible = useInViewport(heroRef, '80px 0px')
 
-  // Slow floating mouse parallax on the background video (desktop)
+  // Very subtle mouse parallax on background (max 12px)
   const rawParallaxX = useMotionValue(0)
   const rawParallaxY = useMotionValue(0)
   const parallaxX = useSpring(rawParallaxX, { stiffness: 45, damping: 24 })
@@ -26,8 +63,8 @@ export default function Hero() {
     const rect = heroRef.current.getBoundingClientRect()
     const nx = (e.clientX - rect.left) / rect.width - 0.5
     const ny = (e.clientY - rect.top) / rect.height - 0.5
-    rawParallaxX.set(-nx * 18)
-    rawParallaxY.set(-ny * 14)
+    rawParallaxX.set(Math.max(-12, Math.min(12, -nx * 24)))
+    rawParallaxY.set(Math.max(-12, Math.min(12, -ny * 20)))
   }
 
   const handleMouseLeave = () => {
@@ -42,21 +79,17 @@ export default function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative grid min-h-[100svh] overflow-hidden bg-[#E6DCD3] text-[#2F4A5E]"
     >
-      {/* 1. Background video: scale 1.12 + blur -> settles to scale 1 over 2s + slow mouse parallax */}
+      {/* 1. Background video: scale 1.08 -> settles to 1 + subtle mouse parallax */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           style={shouldReduceMotion ? undefined : { x: parallaxX, y: parallaxY }}
           className="h-full w-full scale-[1.03] will-change-transform"
         >
           <motion.div
-            initial={
-              shouldReduceMotion
-                ? { scale: 1, filter: 'blur(0px)' }
-                : { scale: 1.12, filter: 'blur(8px)' }
-            }
-            animate={{ scale: 1, filter: 'blur(0px)' }}
+            initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.08 }}
+            animate={{ scale: 1 }}
             transition={
-              shouldReduceMotion ? { duration: 0 } : { duration: 2.0, ease: EASE_OUT }
+              shouldReduceMotion ? { duration: 0 } : { duration: 1.8, ease: EASE_OUT }
             }
             className="h-full w-full will-change-transform"
           >
@@ -70,7 +103,7 @@ export default function Hero() {
         {/* Mist/white gradient scrim on the left fading to transparent on the right for crisp readability */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(245,246,247,0.82)_0%,rgba(245,246,247,0.62)_55%,rgba(230,220,211,0.86)_100%)] md:bg-[linear-gradient(90deg,rgba(245,246,247,0.86)_0%,rgba(245,246,247,0.68)_38%,rgba(168,196,216,0.22)_66%,transparent_100%)]"
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(245,246,247,0.88)_0%,rgba(245,246,247,0.78)_55%,rgba(230,220,211,0.90)_100%)] md:bg-[linear-gradient(90deg,rgba(245,246,247,0.88)_0%,rgba(245,246,247,0.72)_40%,rgba(168,196,216,0.24)_68%,transparent_100%)]"
         />
       </div>
 
@@ -120,7 +153,7 @@ export default function Hero() {
           Hampshire.
         </motion.p>
 
-        {/* 5. Both buttons stagger in */}
+        {/* 5. Both buttons stagger in (with subtle magnetic hover toward pointer, up to 8px) */}
         <div className="mt-6 flex flex-wrap gap-3.5">
           <motion.div
             initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }}
@@ -132,9 +165,15 @@ export default function Hero() {
             }
             className="w-full sm:w-auto"
           >
-            <RippleButton to="/services" variant="aqua" className="w-full justify-between sm:w-auto">
-              Explore our services
-            </RippleButton>
+            <MagneticHeroWrap shouldReduceMotion={shouldReduceMotion} className="w-full sm:w-auto">
+              <RippleButton
+                to="/services"
+                variant="aqua"
+                className="w-full justify-between sm:w-auto"
+              >
+                Explore our services
+              </RippleButton>
+            </MagneticHeroWrap>
           </motion.div>
 
           <motion.div
@@ -147,9 +186,15 @@ export default function Hero() {
             }
             className="w-full sm:w-auto"
           >
-            <RippleButton to="/contact" variant="ghost" className="w-full justify-between sm:w-auto">
-              Request service
-            </RippleButton>
+            <MagneticHeroWrap shouldReduceMotion={shouldReduceMotion} className="w-full sm:w-auto">
+              <RippleButton
+                to="/contact"
+                variant="ghost"
+                className="w-full justify-between sm:w-auto"
+              >
+                Request service
+              </RippleButton>
+            </MagneticHeroWrap>
           </motion.div>
         </div>
 
@@ -209,7 +254,7 @@ export default function Hero() {
             >
               <a
                 href={company.phoneHref}
-                className="block text-[#2F4A5E] no-underline hover:underline"
+                className="block rounded-[2px] text-[#2F4A5E] no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
               >
                 <b className="block font-serif text-[22px] font-normal text-[#2F4A5E]">
                   {company.phone}
@@ -232,13 +277,13 @@ export default function Hero() {
         }
         className="pointer-events-none absolute bottom-5 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-1 sm:bottom-9"
       >
-        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#2F4A5E]/80">
+        <span className="font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-[#2F4A5E]">
           Scroll
         </span>
         <motion.span
-          animate={shouldReduceMotion ? undefined : { y: [0, 5, 0] }}
+          animate={shouldReduceMotion || !isVisible ? undefined : { y: [0, 5, 0] }}
           transition={
-            shouldReduceMotion
+            shouldReduceMotion || !isVisible
               ? undefined
               : { duration: 2.0, repeat: Infinity, ease: 'easeInOut' }
           }

@@ -1,3 +1,4 @@
+import { useReducedMotion } from 'framer-motion'
 import Seo from '../components/common/Seo.jsx'
 import PageHero from '../components/common/PageHero.jsx'
 import ClosingCTA from '../components/common/ClosingCTA.jsx'
@@ -10,6 +11,8 @@ import { company } from '../data/siteContent.js'
 const OPENINGS = []
 
 export default function Careers() {
+  const shouldReduceMotion = useReducedMotion()
+
   return (
     <>
       <Seo
@@ -34,9 +37,13 @@ export default function Careers() {
                 <img
                   src="/images/gallery/Gemini_Generated_Image_nm8gh5nm8gh5nm8g.png"
                   alt="Contoocook Artesian Well Company team"
+                  width={2726}
+                  height={1536}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover object-[80%_center] transition-transform duration-700 group-hover:scale-105"
+                  className={`h-full w-full object-cover object-[76%_28%] transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    shouldReduceMotion ? '' : 'group-hover:scale-105'
+                  }`}
                 />
               </div>
             </Reveal>

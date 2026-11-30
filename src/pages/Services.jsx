@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronDown, Check } from 'lucide-react'
@@ -8,6 +8,7 @@ import ClosingCTA from '../components/common/ClosingCTA.jsx'
 import RippleButton from '../components/common/RippleButton.jsx'
 import Reveal from '../components/motion/Reveal.jsx'
 import WaveDivider from '../components/motion/WaveDivider.jsx'
+import { useInViewport } from '../lib/useInViewport.js'
 import { siteData } from '../data/siteData.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
@@ -88,6 +89,8 @@ export default function Services() {
   const [activeId, setActiveId] = useState(services[0]?.id || 'well-drilling')
   const [openFaq, setOpenFaq] = useState(0)
   const shouldReduceMotion = useReducedMotion()
+  const howWeWorkRef = useRef(null)
+  const isHowWeWorkVisible = useInViewport(howWeWorkRef, '100px 0px')
 
   useEffect(() => {
     if (hash) {
@@ -146,13 +149,13 @@ export default function Services() {
       />
 
       {/* Alternating Service Story Rows + Sticky Side Index */}
-      <section className="relative bg-[#F5F6F7] py-[clamp(64px,8vw,120px)] text-[#2F4A5E]">
+      <section className="relative overflow-x-clip bg-[#F5F6F7] py-[clamp(64px,8vw,120px)] text-[#2F4A5E]">
         <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
             {/* Sticky Side Index (Desktop) */}
             <aside className="hidden lg:col-span-3 lg:block">
               <div className="sticky top-28 rounded-2xl border border-[#2F4A5E]/12 bg-white/75 p-5 backdrop-blur-md">
-                <p className="mb-4 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#2F4A5E]/65">
+                <p className="mb-4 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-[#2F4A5E]/80">
                   On This Page
                 </p>
                 <nav aria-label="Services on this page" className="flex flex-col gap-1.5">
@@ -166,7 +169,7 @@ export default function Services() {
                         className={`flex cursor-pointer items-baseline gap-3 rounded-xl border-0 px-3 py-2.5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-[#2F4A5E] ${
                           isActive
                             ? 'bg-[#A8C4D8]/35 text-[#2F4A5E] translate-x-1'
-                            : 'bg-transparent text-[#2F4A5E]/55 hover:bg-[#E6DCD3]/40 hover:text-[#2F4A5E]'
+                            : 'bg-transparent text-[#2F4A5E]/80 hover:bg-[#E6DCD3]/40 hover:text-[#2F4A5E]'
                         }`}
                       >
                         <span className="font-serif text-[15px] text-[#2B6285]">
@@ -197,17 +200,19 @@ export default function Services() {
                     className="grid grid-cols-1 items-center gap-8 border-b border-[#2F4A5E]/12 pb-16 last:border-b-0 last:pb-0 md:grid-cols-12 md:gap-10"
                   >
                     {/* Image Side */}
-                    <Reveal
-                      className={`md:col-span-6 ${isEven ? 'md:order-1' : 'md:order-2'}`}
-                    >
-                      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#2F4A5E]/12 bg-[#E6DCD3] shadow-[0_18px_48px_rgba(47,74,94,0.1)]">
-                        <img
-                          src={s.image}
-                          alt={s.alt}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                        />
+      <Reveal
+        className={`md:col-span-6 ${isEven ? 'md:order-1' : 'md:order-2'}`}
+      >
+        <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#2F4A5E]/12 bg-[#E6DCD3] shadow-[0_18px_48px_rgba(47,74,94,0.1)]">
+          <img
+            src={s.image}
+            alt={s.alt}
+            loading="lazy"
+            decoding="async"
+            className={`h-full w-full object-cover object-center transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              shouldReduceMotion ? '' : 'group-hover:scale-105'
+            }`}
+          />
                         {!shouldReduceMotion && (
                           <span
                             aria-hidden="true"
@@ -270,7 +275,7 @@ export default function Services() {
       <WaveDivider inline bg="#F5F6F7" fill="#E6DCD3" />
 
       {/* How We Work 4-Step Strip */}
-      <section className="relative bg-[#E6DCD3] py-[clamp(72px,8vw,120px)] text-[#2F4A5E]">
+      <section ref={howWeWorkRef} className="relative bg-[#E6DCD3] py-[clamp(72px,8vw,120px)] text-[#2F4A5E]">
         <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
           <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -289,7 +294,7 @@ export default function Services() {
               aria-hidden="true"
               className="pointer-events-none absolute left-[8%] right-[8%] top-7 hidden h-[2px] overflow-hidden bg-[#2F4A5E]/15 lg:block"
             >
-              {!shouldReduceMotion && (
+              {!shouldReduceMotion && isHowWeWorkVisible && (
                 <motion.div
                   initial={{ x: '-40%' }}
                   animate={{ x: '120%' }}

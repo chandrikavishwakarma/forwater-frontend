@@ -82,10 +82,10 @@ export default function Navbar() {
     shouldReduceMotion
       ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.3 } }
       : {
-          initial: { opacity: 0, y: -10 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.55, delay: navBaseDelay + 0.08 + index * 0.06, ease: EASE_OUT },
-        }
+        initial: { opacity: 0, y: -10 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.55, delay: navBaseDelay + 0.08 + index * 0.06, ease: EASE_OUT },
+      }
 
   return (
     <motion.header
@@ -116,6 +116,11 @@ export default function Navbar() {
             onMouseLeave={handleMouseLeave}
             onPointerEnter={handleMouseEnter}
             onPointerLeave={handleMouseLeave}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget)) {
+                setMoreOpen(false)
+              }
+            }}
           >
             <button
               type="button"
@@ -167,12 +172,13 @@ export default function Navbar() {
         </motion.div>
 
         <button
+          type="button"
           className="nav__toggle"
           onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'}
         >
-          {open ? <X size={22} /> : <Menu size={22} />}
+          {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </div>
 
@@ -183,7 +189,7 @@ export default function Navbar() {
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: shouldReduceMotion ? 0.15 : 0.25 }}
           >
             <nav aria-label="Mobile">
               {mainNav.map((n) => (
@@ -215,10 +221,10 @@ export default function Navbar() {
                   {drawerMoreOpen && (
                     <motion.div
                       className="drawer__submenu"
-                      initial={{ opacity: 0, height: 0 }}
+                      initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.2 }}
+                      exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
+                      transition={{ duration: shouldReduceMotion ? 0.15 : 0.2 }}
                       style={{ overflow: 'hidden' }}
                     >
                       {moreNav.map((n) => (
@@ -236,7 +242,7 @@ export default function Navbar() {
                 </AnimatePresence>
               </div>
             </nav>
-            <Button to="/contact" variant="aqua" icon={false}>
+            <Button to="/contact" variant="aqua" icon={false} onClick={() => setOpen(false)}>
               Request service
             </Button>
           </motion.div>

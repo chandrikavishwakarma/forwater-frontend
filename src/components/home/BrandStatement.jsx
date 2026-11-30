@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import RippleButton from '../common/RippleButton.jsx'
 import CountUp from '../animations/CountUp.jsx'
+import { useInViewport } from '../../lib/useInViewport.js'
 import { siteData } from '../../data/siteData.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
@@ -87,6 +88,7 @@ function MaskedStatement({ text, shouldReduceMotion }) {
 export default function BrandStatement() {
   const photoRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
+  const isPhotoVisible = useInViewport(photoRef, '100px 0px')
   const { brandStatement } = siteData
 
   const { scrollYProgress } = useScroll({
@@ -137,7 +139,7 @@ export default function BrandStatement() {
               aria-hidden="true"
               className="h-px w-8 bg-[#A8C4D8] lg:h-10 lg:w-px"
             />
-            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F4A5E]/70 lg:[writing-mode:vertical-rl] lg:rotate-180">
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2F4A5E]/80 lg:[writing-mode:vertical-rl] lg:rotate-180">
               01 / About
             </span>
           </motion.div>
@@ -230,6 +232,8 @@ export default function BrandStatement() {
               <motion.img
                 src={brandStatement.image}
                 alt={brandStatement.imageAlt}
+                width={2726}
+                height={1536}
                 loading="lazy"
                 decoding="async"
                 variants={
@@ -246,8 +250,8 @@ export default function BrandStatement() {
               />
             </motion.div>
 
-            {/* Faint caustic water light overlay (never obscures faces) */}
-            {!shouldReduceMotion && (
+            {/* Faint caustic water light overlay (paused when off-screen, never obscures faces) */}
+            {!shouldReduceMotion && isPhotoVisible && (
               <motion.div
                 aria-hidden="true"
                 animate={{
@@ -300,7 +304,7 @@ export default function BrandStatement() {
           initial="hidden"
           whileInView="visible"
           viewport={IN_VIEW_VIEWPORT}
-          className="mt-10 grid grid-cols-3 divide-x divide-[#2F4A5E]/15 border-y border-[#2F4A5E]/12 py-6 sm:mt-12 sm:py-7 lg:mt-16"
+          className="mt-10 grid grid-cols-1 divide-y divide-[#2F4A5E]/15 border-y border-[#2F4A5E]/12 py-2 sm:mt-12 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:py-7 lg:mt-16"
         >
           {stats.map((item, idx) => (
             <motion.div
@@ -315,12 +319,12 @@ export default function BrandStatement() {
                   ? { duration: 0.35 }
                   : { duration: 0.65, delay: idx * 0.12, ease: EASE_OUT }
               }
-              className="px-2.5 first:pl-0 last:pr-0 sm:px-6"
+              className="py-4 sm:px-6 sm:py-0 sm:first:pl-0 sm:last:pr-0"
             >
-              <p className="font-serif text-[clamp(18px,2.5vw,34px)] font-normal leading-[1.1] text-[#2F4A5E]">
+              <p className="font-serif text-[clamp(22px,2.5vw,34px)] font-normal leading-[1.1] text-[#2F4A5E]">
                 {item.value}
               </p>
-              <p className="mt-1.5 font-sans text-[9.5px] font-semibold uppercase tracking-[0.14em] text-[#2F4A5E]/70 sm:text-[11px] sm:tracking-[0.16em]">
+              <p className="mt-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2F4A5E]/80">
                 {item.caption}
               </p>
             </motion.div>

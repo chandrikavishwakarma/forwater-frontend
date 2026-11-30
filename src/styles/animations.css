@@ -198,6 +198,17 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .contours__layer,
+  .loader span,
+  .hero__in h1,
+  .hero__in .lead,
+  .hero__in .btn-row > *,
+  .hero__in .hero__meta {
+    animation: none !important;
+  }
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
   .contours__g, .contours__layer, .contours__line{animation:none!important;transform:none!important}

@@ -5,6 +5,7 @@ import {
   useMotionValueEvent,
   useReducedMotion,
 } from 'framer-motion'
+import { useInViewport } from '../../lib/useInViewport.js'
 import { siteData } from '../../data/siteData.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
@@ -22,6 +23,7 @@ const IMAGE_POSITIONS = {
 export default function WaterJourney() {
   const sectionRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
+  const isSectionVisible = useInViewport(sectionRef, '100px 0px')
   const { waterJourney } = siteData
   const [activeStep, setActiveStep] = useState(-1)
   const [activatedSteps, setActivatedSteps] = useState({})
@@ -122,7 +124,7 @@ export default function WaterJourney() {
                 ? { duration: 0.35 }
                 : { duration: 0.6, delay: 0.25, ease: EASE_OUT }
             }
-            className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-[#2F4A5E]/72 lg:col-span-4 lg:text-right"
+            className="font-sans text-[12px] font-semibold uppercase tracking-[0.16em] text-[#2F4A5E]/80 lg:col-span-4 lg:text-right"
           >
             4-Step Aquifer Journey
           </motion.p>
@@ -230,7 +232,7 @@ export default function WaterJourney() {
                       />
 
                       {/* Faint caustic light overlay */}
-                      {!shouldReduceMotion && (
+                      {!shouldReduceMotion && isSectionVisible && (
                         <motion.div
                           aria-hidden="true"
                           animate={{

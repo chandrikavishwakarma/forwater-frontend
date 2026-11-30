@@ -23,12 +23,8 @@ export default function PageHero({
       {/* Water-textured video background with shared Home hero light gradient */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <motion.div
-          initial={
-            shouldReduceMotion
-              ? { scale: 1, filter: 'blur(0px)' }
-              : { scale: 1.08, filter: 'blur(6px)' }
-          }
-          animate={{ scale: 1, filter: 'blur(0px)' }}
+          initial={shouldReduceMotion ? { scale: 1 } : { scale: 1.08 }}
+          animate={{ scale: 1 }}
           transition={
             shouldReduceMotion ? { duration: 0.3 } : { duration: 1.6, ease: EASE_OUT }
           }
@@ -44,22 +40,22 @@ export default function PageHero({
         {/* Breadcrumb */}
         {breadcrumb.length > 0 && (
           <nav aria-label="Breadcrumb" className="mb-5">
-            <ol className="flex flex-wrap items-center gap-2 list-none p-0 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#2F4A5E]/75">
+            <ol className="flex flex-wrap items-center gap-2 list-none p-0 font-sans text-[12px] font-semibold uppercase tracking-[0.14em] text-[#2F4A5E]/85">
               <li>
                 <Link
                   to="/"
-                  className="text-[#2F4A5E]/75 no-underline transition-colors hover:text-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
+                  className="relative inline-block pb-0.5 text-[#2F4A5E]/85 no-underline transition-colors hover:text-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2F4A5E] after:transition-transform after:duration-300 hover:after:scale-x-100"
                 >
                   Home
                 </Link>
               </li>
               {breadcrumb.map((item, idx) => (
                 <li key={item.label} className="inline-flex items-center gap-2">
-                  <ChevronRight size={13} aria-hidden="true" className="opacity-60" />
+                  <ChevronRight size={13} aria-hidden="true" className="opacity-65" />
                   {item.to && idx < breadcrumb.length - 1 ? (
                     <Link
                       to={item.to}
-                      className="text-[#2F4A5E]/75 no-underline transition-colors hover:text-[#2F4A5E]"
+                      className="relative inline-block pb-0.5 text-[#2F4A5E]/85 no-underline transition-colors hover:text-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2F4A5E] after:transition-transform after:duration-300 hover:after:scale-x-100"
                     >
                       {item.label}
                     </Link>
@@ -86,7 +82,15 @@ export default function PageHero({
             }
             className="mb-4 flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2F4A5E]"
           >
-            <span className="h-px w-8 bg-[#A8C4D8]" aria-hidden="true" />
+            <motion.span
+              aria-hidden="true"
+              initial={shouldReduceMotion ? { scaleX: 1 } : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={
+                shouldReduceMotion ? { duration: 0 } : { duration: 0.65, delay: 0.1, ease: EASE_OUT }
+              }
+              className="block h-px w-8 origin-left bg-[#A8C4D8]"
+            />
             <span>{eyebrow}</span>
           </motion.p>
         )}

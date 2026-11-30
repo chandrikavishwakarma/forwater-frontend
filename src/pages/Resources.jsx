@@ -68,7 +68,7 @@ function PdfRow({ doc, idx, delay = 0 }) {
             {String(idx + 1).padStart(2, '0')}
           </span>
           <div>
-            <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F4A5E]/60">
+            <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F4A5E]/82">
               <FileText size={12} aria-hidden="true" />
               {doc.category}
             </span>
@@ -79,11 +79,13 @@ function PdfRow({ doc, idx, delay = 0 }) {
         </div>
 
         <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2F4A5E]">
-          <span className="relative border-b border-[#A8C4D8] pb-0.5">View PDF</span>
+          <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B6285] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+            View PDF
+          </span>
           <ArrowUpRight
             size={16}
             aria-hidden="true"
-            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-0.5"
           />
         </span>
       </a>
@@ -110,7 +112,7 @@ export default function Resources() {
 
       {/* Section 1: Free Troubleshooting Guides (Asymmetrical Split) */}
       <section
-        className="bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]"
+        className="overflow-x-clip bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]"
         aria-labelledby="heading-troubleshooting-guides"
       >
         <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
@@ -145,7 +147,7 @@ export default function Resources() {
 
       {/* Section 2: Use and Care Manuals */}
       <section
-        className="bg-[#E6DCD3] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]"
+        className="overflow-x-clip bg-[#E6DCD3] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]"
         aria-labelledby="heading-use-care-manuals"
       >
         <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
@@ -225,7 +227,7 @@ export default function Resources() {
               <Reveal key={item.title} delay={idx * 0.05}>
                 <Link
                   to={item.to}
-                  className="group flex h-full flex-col justify-between rounded-3xl border border-[#2F4A5E]/12 bg-white p-7 text-[#2F4A5E] no-underline transition-all duration-300 hover:border-[#A8C4D8] hover:shadow-[0_14px_34px_rgba(47,74,94,0.08)]"
+                  className="group flex h-full flex-col justify-between rounded-3xl border border-[#2F4A5E]/12 bg-white p-7 text-[#2F4A5E] no-underline transition-all duration-300 hover:border-[#A8C4D8] hover:shadow-[0_14px_34px_rgba(47,74,94,0.08)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                 >
                   <div>
                     <h3 className="font-serif text-[26px] font-normal text-[#2F4A5E]">
@@ -236,7 +238,9 @@ export default function Resources() {
                     </p>
                   </div>
                   <span className="mt-6 inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[#2B6285]">
-                    <span>{item.cta}</span>
+                    <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B6285] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+                      {item.cta}
+                    </span>
                     <ArrowRight
                       size={14}
                       aria-hidden="true"

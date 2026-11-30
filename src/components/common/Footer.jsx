@@ -204,7 +204,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col justify-between gap-3 border-t border-[#2F4A5E]/15 pt-5 font-sans text-[12.5px] leading-[1.5] text-[#1D3242]/70 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border-t border-[#2F4A5E]/15 pt-5 font-sans text-[12.5px] leading-[1.5] text-[#1D3242]/80 sm:flex-row sm:items-center">
           <span>
             © {new Date().getFullYear()} {company.name}. All rights reserved.
           </span>

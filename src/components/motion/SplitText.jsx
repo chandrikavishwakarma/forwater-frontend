@@ -41,22 +41,22 @@ export default function SplitText({
 
           const motionProps = shouldReduceMotion
             ? {
-                initial: { opacity: 0 },
-                ...(trigger === 'inView'
-                  ? { whileInView: { opacity: 1 }, viewport: { once: true, amount: 0.25 } }
-                  : { animate: { opacity: 1 } }),
-                transition: { duration: 0.4, delay: Math.min(delay, 0.2) },
-              }
+              initial: { opacity: 0 },
+              ...(trigger === 'inView'
+                ? { whileInView: { opacity: 1 }, viewport: { once: true, amount: 0.25 } }
+                : { animate: { opacity: 1 } }),
+              transition: { duration: 0.4, delay: Math.min(delay, 0.2) },
+            }
             : {
-                initial: { y: '105%', opacity: 0 },
-                ...(trigger === 'inView'
-                  ? {
-                      whileInView: { y: '0%', opacity: 1 },
-                      viewport: { once: true, amount: 0.25 },
-                    }
-                  : { animate: { y: '0%', opacity: 1 } }),
-                transition: { duration, delay: unitDelay, ease: EASE_OUT },
-              }
+              initial: { y: '105%', opacity: 0 },
+              ...(trigger === 'inView'
+                ? {
+                  whileInView: { y: '0%', opacity: 1 },
+                  viewport: { once: true, amount: 0.25 },
+                }
+                : { animate: { y: '0%', opacity: 1 } }),
+              transition: { duration, delay: unitDelay, ease: EASE_OUT },
+            }
 
           return (
             <span key={uIdx} className="inline-block overflow-hidden align-bottom">
@@ -74,12 +74,12 @@ export default function SplitText({
               initial={shouldReduceMotion ? { opacity: 0 } : { y: '105%', opacity: 0 }}
               {...(trigger === 'inView'
                 ? {
-                    whileInView: shouldReduceMotion ? { opacity: 1 } : { y: '0%', opacity: 1 },
-                    viewport: { once: true, amount: 0.25 },
-                  }
+                  whileInView: shouldReduceMotion ? { opacity: 1 } : { y: '0%', opacity: 1 },
+                  viewport: { once: true, amount: 0.25 },
+                }
                 : {
-                    animate: shouldReduceMotion ? { opacity: 1 } : { y: '0%', opacity: 1 },
-                  })}
+                  animate: shouldReduceMotion ? { opacity: 1 } : { y: '0%', opacity: 1 },
+                })}
               transition={
                 shouldReduceMotion
                   ? { duration: 0.4 }
@@ -97,18 +97,18 @@ export default function SplitText({
             initial={shouldReduceMotion ? { opacity: 0, scaleX: 1 } : { scaleX: 0 }}
             {...(trigger === 'inView'
               ? {
-                  whileInView: { opacity: 1, scaleX: 1 },
-                  viewport: { once: true, amount: 0.25 },
-                }
+                whileInView: { opacity: 1, scaleX: 1 },
+                viewport: { once: true, amount: 0.25 },
+              }
               : { animate: { opacity: 1, scaleX: 1 } })}
             transition={
               shouldReduceMotion
                 ? { duration: 0.4 }
                 : {
-                    duration: 0.75,
-                    delay: delay + globalUnitIndex * stagger + duration * 0.6,
-                    ease: EASE_OUT,
-                  }
+                  duration: 0.75,
+                  delay: delay + globalUnitIndex * stagger + duration * 0.6,
+                  ease: EASE_OUT,
+                }
             }
             className="absolute bottom-0.5 left-0 right-0 h-[4px] origin-left rounded-full bg-[#A8C4D8] sm:h-[5px]"
           />

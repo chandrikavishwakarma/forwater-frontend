@@ -73,7 +73,7 @@ export default function Seo({ title, description, image = DEFAULT_OG_IMAGE, noin
 
     const schema = {
       '@context': 'https://schema.org',
-      '@type': 'HomeAndConstructionBusiness',
+      '@type': ['LocalBusiness', 'HomeAndConstructionBusiness'],
       name: company.name,
       alternateName: company.brand,
       url: BASE_URL,
@@ -97,6 +97,13 @@ export default function Seo({ title, description, image = DEFAULT_OG_IMAGE, noin
         { '@type': 'City', name: 'Manchester, NH' },
         { '@type': 'AdministrativeArea', name: 'Southern and Central New Hampshire' },
       ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+1-603-428-6060',
+        contactType: 'emergency service',
+        availableLanguage: 'English',
+        areaServed: 'US-NH',
+      },
       openingHoursSpecification: [
         {
           '@type': 'OpeningHoursSpecification',

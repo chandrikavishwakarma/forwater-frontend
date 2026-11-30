@@ -20,6 +20,7 @@ const HISTORY_TIMELINE = [
     ],
     image: '/images/history/Contoocook Artesian Well Company_ History - Claude2.png',
     alt: 'Contoocook Artesian Well Company milestones timeline: 1936 founding, craftsmanship, family owned, dedicated service, and local heritage',
+    aspectClass: 'aspect-[4/5]',
   },
   {
     year: '1960s',
@@ -32,6 +33,7 @@ const HISTORY_TIMELINE = [
     image: '/images/history/contoocook-owner.png',
     alt: 'Wayne Patenaude, Owner of Contoocook Artesian Well Company',
     imgClass: 'object-cover object-[center_20%]',
+    aspectClass: 'aspect-[4/5]',
   },
   {
     year: '1963',
@@ -44,6 +46,7 @@ const HISTORY_TIMELINE = [
     patsPeakLink: true,
     image: '/images/history/2people.png',
     alt: 'Contoocook Artesian Well Co. well drilling contractors in Hopkinton, NH',
+    imgClass: 'object-cover object-[center_20%]',
   },
   {
     year: 'License #1',
@@ -55,6 +58,8 @@ const HISTORY_TIMELINE = [
     ],
     image: '/images/history/contoocook-vice.png',
     alt: 'Vice President Rick Patenaude and his dog Chase',
+    imgClass: 'object-cover object-[center_18%]',
+    aspectClass: 'aspect-[4/5]',
   },
   {
     year: 'Today',
@@ -66,6 +71,7 @@ const HISTORY_TIMELINE = [
     ],
     image: '/images/history/truck.png',
     alt: 'Contoocook Artesian Well Co. vintage Keystone Driller #50 service truck rig',
+    aspectClass: 'aspect-[4/5]',
   },
 ]
 
@@ -127,7 +133,7 @@ export default function History() {
                       aria-hidden="true"
                       initial={shouldReduceMotion ? { opacity: 0 } : { scale: 0.7, opacity: 0.5 }}
                       whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, amount: 0.45 }}
+                      viewport={{ once: true, amount: 0.15, margin: '-50px' }}
                       transition={
                         shouldReduceMotion ? { duration: 0.3 } : { duration: 0.45, ease: EASE_OUT }
                       }
@@ -176,9 +182,17 @@ export default function History() {
                               href="https://www.patspeak.com/"
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-block border-b border-[#A8C4D8] pb-0.5 font-semibold text-[#2F4A5E] no-underline transition-colors hover:border-[#2F4A5E]"
+                              className="group inline-flex items-center gap-1.5 font-semibold text-[#2F4A5E] no-underline transition-colors hover:text-[#2B6285] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                             >
-                              Visit Pats Peak Ski Area in Henniker, NH →
+                              <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B6285] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+                                Visit Pats Peak Ski Area in Henniker, NH
+                              </span>
+                              <span
+                                aria-hidden="true"
+                                className="inline-block transition-transform duration-300 group-hover:translate-x-1"
+                              >
+                                →
+                              </span>
                             </a>
                           </p>
                         )}
@@ -190,15 +204,19 @@ export default function History() {
                       delay={0.08}
                       className={`${isEven ? 'md:order-2 md:pl-10' : 'md:order-1 md:pr-10'}`}
                     >
-                      <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#2F4A5E]/12 bg-[#E6DCD3] shadow-[0_18px_46px_rgba(47,74,94,0.1)]">
+                      <div
+                        className={`group relative ${
+                          item.aspectClass || 'aspect-[4/3]'
+                        } w-full overflow-hidden rounded-3xl border border-[#2F4A5E]/12 bg-[#E6DCD3] shadow-[0_18px_46px_rgba(47,74,94,0.1)]`}
+                      >
                         <img
                           src={item.image}
                           alt={item.alt}
                           loading="lazy"
                           decoding="async"
-                          className={`h-full w-full transition-transform duration-700 group-hover:scale-105 ${
-                            item.imgClass || 'object-cover object-center'
-                          }`}
+                          className={`h-full w-full transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            shouldReduceMotion ? '' : 'group-hover:scale-105'
+                          } ${item.imgClass || 'object-cover object-center'}`}
                         />
                         {!shouldReduceMotion && (
                           <span

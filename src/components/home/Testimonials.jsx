@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react'
 import WaveDivider from '../motion/WaveDivider.jsx'
+import { useInViewport } from '../../lib/useInViewport.js'
 import { siteData } from '../../data/siteData.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
@@ -207,6 +208,7 @@ export default function Testimonials() {
     amount: 0.15,
     margin: '-50px',
   })
+  const isSectionVisible = useInViewport(sectionRef, '100px 0px')
 
   const [index, setIndex] = useState(0)
   const [hasInteracted, setHasInteracted] = useState(false)
@@ -222,7 +224,7 @@ export default function Testimonials() {
   const current = testimonials[index]
 
   const isPlayAllowed = shouldReduceMotion ? reducedMotionPlay : !isManuallyPaused
-  const isPaused = !isPlayAllowed || isHovered || isFocused || isTabHidden
+  const isPaused = !isPlayAllowed || isHovered || isFocused || isTabHidden || !isSectionVisible
 
   const triggerBackdropRipple = useCallback(
     (sourceButtonEl) => {
@@ -374,7 +376,7 @@ export default function Testimonials() {
       onMouseLeave={() => setIsHovered(false)}
       onFocus={handleFocus}
       onBlur={handleBlur}
-      className="relative bg-[#F5F6F7] py-[clamp(88px,11vw,160px)] text-[#2F4A5E] outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#2B6285]"
+      className="relative overflow-x-clip bg-[#F5F6F7] py-[clamp(88px,11vw,160px)] text-[#2F4A5E] outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#2B6285]"
     >
       {/* Top animated WaveDivider layer blending subtly into #F5F6F7 */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 -mt-px">
@@ -382,7 +384,7 @@ export default function Testimonials() {
       </div>
 
       {/* Faint drifting radial caustic light overlay (confined inside own overflow-hidden wrapper so sticky works) */}
-      {!shouldReduceMotion && (
+      {!shouldReduceMotion && isSectionVisible && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
           <motion.div
             animate={{

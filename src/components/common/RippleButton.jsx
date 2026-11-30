@@ -41,7 +41,7 @@ export default function RippleButton({
     setRipple((prev) => ({ x, y, size, key: prev.key + 1 }))
   }
 
-  const baseClasses = `relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-[2px] px-[26px] py-4 font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] leading-none no-underline transition-colors duration-300 ${
+  const baseClasses = `relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-[2px] px-[26px] py-4 font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] leading-none no-underline transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2B6285] ${
     VARIANT_CLASSES[variant] || VARIANT_CLASSES.aqua
   } ${disabled ? 'cursor-not-allowed opacity-55' : 'cursor-pointer'} ${className}`
 

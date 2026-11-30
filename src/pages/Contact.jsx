@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import {
   Phone,
@@ -17,6 +17,7 @@ import ClosingCTA from '../components/common/ClosingCTA.jsx'
 import RippleButton from '../components/common/RippleButton.jsx'
 import Reveal from '../components/motion/Reveal.jsx'
 import WaveDivider from '../components/motion/WaveDivider.jsx'
+import { useInViewport } from '../lib/useInViewport.js'
 import { company, serviceForOptions } from '../data/siteContent.js'
 
 const ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || ''
@@ -50,7 +51,7 @@ function FloatingInput({ id, label, error, hasValue, children }) {
         className={`pointer-events-none absolute left-4 transition-all duration-200 ${
           hasValue
             ? 'top-2 text-[11px] font-bold uppercase tracking-[0.12em] text-[#2B6285]'
-            : 'top-4 text-[15px] text-[#2F4A5E]/65 peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-[0.12em] peer-focus:text-[#2F4A5E]'
+            : 'top-4 text-[15px] text-[#2F4A5E]/80 peer-focus:top-2 peer-focus:text-[11px] peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-[0.12em] peer-focus:text-[#2F4A5E]'
         }`}
       >
         {label}
@@ -75,6 +76,8 @@ export default function Contact() {
   const [errors, setErrors] = useState({})
   const [status, setStatus] = useState('idle') // idle | sending | sent | error | unconfigured
   const shouldReduceMotion = useReducedMotion()
+  const formCardRef = useRef(null)
+  const isFormVisible = useInViewport(formCardRef, '100px 0px')
 
   const setField = (key) => (e) => {
     const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value
@@ -158,7 +161,7 @@ export default function Contact() {
 
   const progressPercent = (step / 4) * 100
   const inputBase =
-    'peer w-full rounded-xl border bg-white px-4 pb-2.5 pt-6 font-sans text-[15.5px] text-[#2F4A5E] outline-none transition-colors focus:border-[#2F4A5E]'
+    'peer w-full rounded-xl border bg-white px-4 pb-2.5 pt-6 font-sans text-[15.5px] text-[#2F4A5E] outline-none transition-colors focus:border-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2F4A5E]'
 
   return (
     <>
@@ -177,19 +180,22 @@ export default function Contact() {
       />
 
       {/* Multi-Step Request Service Form + Reassurance Sidebar */}
-      <section className="bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]" id="enquiry-form">
+      <section className="overflow-x-clip bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]" id="enquiry-form">
         <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Left: Multi-Step Form */}
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-[#2F4A5E]/14 bg-white p-6 shadow-[0_24px_60px_rgba(47,74,94,0.08)] sm:p-10">
+              <div
+                ref={formCardRef}
+                className="rounded-3xl border border-[#2F4A5E]/14 bg-white p-6 shadow-[0_24px_60px_rgba(47,74,94,0.08)] sm:p-10"
+              >
                 {/* Step Indicator & Water-Filling Progress Line */}
                 <div className="mb-8">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-sans text-[12px] font-bold uppercase tracking-[0.16em] text-[#2B6285]">
                       Step {step} of 4 · {STEP_LABELS[step - 1].title}
                     </p>
-                    <span className="font-sans text-[12px] font-semibold text-[#2F4A5E]/65">
+                    <span className="font-sans text-[12px] font-semibold text-[#2F4A5E]/80">
                       {Math.round(progressPercent)}% complete
                     </span>
                   </div>
@@ -198,13 +204,14 @@ export default function Contact() {
                   <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#E6DCD3]/70">
                     <motion.div
                       initial={false}
-                      animate={{ width: `${progressPercent}%` }}
+                      animate={{ scaleX: step / 4 }}
                       transition={
                         shouldReduceMotion
                           ? { duration: 0.2 }
                           : { duration: 0.55, ease: EASE_OUT }
                       }
-                      className="h-full rounded-full bg-gradient-to-r from-[#A8C4D8] via-[#5A8CAF] to-[#2F4A5E]"
+                      style={{ transformOrigin: 'left center' }}
+                      className="h-full w-full rounded-full bg-gradient-to-r from-[#A8C4D8] via-[#5A8CAF] to-[#2F4A5E] will-change-transform"
                     />
                   </div>
                 </div>
@@ -235,7 +242,7 @@ export default function Contact() {
                         <h2 className="font-serif text-[clamp(28px,3vw,38px)] font-normal text-[#2F4A5E]">
                           What can we help you with?
                         </h2>
-                        <p className="mt-2 font-sans text-[15px] text-[#2F4A5E]/75">
+                        <p className="mt-2 font-sans text-[15px] text-[#2F4A5E]/82">
                           Select the service that best matches your situation.
                         </p>
 
@@ -317,7 +324,7 @@ export default function Contact() {
                         <h2 className="font-serif text-[clamp(28px,3vw,38px)] font-normal text-[#2F4A5E]">
                           Where is the property located?
                         </h2>
-                        <p className="mt-2 font-sans text-[15px] text-[#2F4A5E]/75">
+                        <p className="mt-2 font-sans text-[15px] text-[#2F4A5E]/82">
                           We serve {company.serviceArea} from our base in Henniker.
                         </p>
 
@@ -363,7 +370,7 @@ export default function Contact() {
                           <button
                             type="button"
                             onClick={prevStep}
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#2F4A5E]/25 bg-transparent px-5 py-3.5 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-[#2F4A5E] transition-colors hover:border-[#2F4A5E]"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#2F4A5E]/25 bg-transparent px-5 py-3.5 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-[#2F4A5E] transition-colors hover:border-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                           >
                             <ArrowLeft size={14} aria-hidden="true" />
                             <span>Back</span>
@@ -388,7 +395,7 @@ export default function Contact() {
                         <h2 className="font-serif text-[clamp(28px,3vw,38px)] font-normal text-[#2F4A5E]">
                           How should we reach you?
                         </h2>
-                        <p className="mt-2 font-sans text-[15px] text-[#2F4A5E]/75">
+                        <p className="mt-2 font-sans text-[15px] text-[#2F4A5E]/82">
                           Selected: <strong>{v.service}</strong> in <strong>{v.location}</strong>
                         </p>
 
@@ -493,7 +500,7 @@ export default function Contact() {
                           <button
                             type="button"
                             onClick={prevStep}
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#2F4A5E]/25 bg-transparent px-5 py-3.5 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-[#2F4A5E] transition-colors hover:border-[#2F4A5E]"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#2F4A5E]/25 bg-transparent px-5 py-3.5 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-[#2F4A5E] transition-colors hover:border-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                           >
                             <ArrowLeft size={14} aria-hidden="true" />
                             <span>Back</span>
@@ -522,7 +529,7 @@ export default function Contact() {
                       >
                         {/* Animated Ripple + Check */}
                         <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
-                          {!shouldReduceMotion && (
+                          {!shouldReduceMotion && isFormVisible && (
                             <>
                               <motion.span
                                 aria-hidden="true"
@@ -597,7 +604,7 @@ export default function Contact() {
                           <button
                             type="button"
                             onClick={resetForm}
-                            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#2F4A5E]/25 bg-transparent px-5 py-3.5 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-[#2F4A5E] hover:border-[#2F4A5E]"
+                            className="inline-flex cursor-pointer items-center gap-2 rounded-[2px] border border-[#2F4A5E]/25 bg-transparent px-5 py-3.5 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-[#2F4A5E] hover:border-[#2F4A5E] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                           >
                             Start another request
                           </button>
@@ -637,10 +644,12 @@ export default function Contact() {
                   </p>
                   <a
                     href="tel:6034286060"
-                    className="mt-2 inline-flex items-center gap-3 font-serif text-[36px] leading-none text-[#F5F6F7] no-underline transition-opacity hover:opacity-85"
+                    className="group mt-2 inline-flex items-center gap-3 font-serif text-[36px] leading-none text-[#F5F6F7] no-underline transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A8C4D8]"
                   >
                     <Phone size={24} className="text-[#A8C4D8]" aria-hidden="true" />
-                    <span className="border-b border-[#A8C4D8]/60 pb-0.5">603-428-6060</span>
+                    <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#A8C4D8] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+                      603-428-6060
+                    </span>
                   </a>
                 </div>
               </Reveal>
@@ -669,7 +678,7 @@ export default function Contact() {
                       <p className="font-bold text-[#2F4A5E]">Email Us</p>
                       <a
                         href="mailto:info@forwater.com"
-                        className="mt-0.5 inline-block text-[#2F4A5E]/85 underline decoration-[#A8C4D8] underline-offset-4"
+                        className="group relative mt-0.5 inline-block pb-0.5 text-[#2F4A5E]/85 no-underline transition-colors hover:text-[#2B6285] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B6285] after:transition-transform after:duration-300 hover:after:scale-x-100"
                       >
                         info@forwater.com
                       </a>
@@ -727,10 +736,16 @@ export default function Contact() {
               <div className="mt-6">
                 <a
                   href="tel:6034286060"
-                  className="inline-flex items-center gap-2 font-sans text-[14px] font-bold text-[#2F4A5E] underline decoration-[#A8C4D8] underline-offset-4"
+                  className="group inline-flex items-center gap-2 font-sans text-[14px] font-bold text-[#2F4A5E] no-underline transition-colors hover:text-[#2B6285] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
                 >
-                  <span>Call (603) 428-6060</span>
-                  <ArrowRight size={14} aria-hidden="true" />
+                  <span className="relative pb-0.5 after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#2B6285] after:transition-transform after:duration-300 group-hover:after:scale-x-100">
+                    Call (603) 428-6060
+                  </span>
+                  <ArrowRight
+                    size={14}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
                 </a>
               </div>
             </Reveal>

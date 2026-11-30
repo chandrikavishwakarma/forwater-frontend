@@ -26,7 +26,7 @@ export default function App() {
           Skip to content
         </a>
         <Navbar />
-        <main id="main">
+        <main id="main" tabIndex={-1} className="outline-none">
           <AnimatePresence mode="wait">
             <PageTransition key={location.pathname}>
               <Suspense fallback={<Loader />}>

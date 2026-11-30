@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
+import { useInViewport } from '../../lib/useInViewport.js'
 import { siteData } from '../../data/siteData.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
@@ -33,6 +34,7 @@ export default function InteractiveServices() {
 
   // Preload all 5 service images when section approaches the viewport
   const isNearViewport = useInView(sectionRef, { once: true, margin: '400px 0px' })
+  const isSectionVisible = useInViewport(sectionRef, '100px 0px')
 
   const preloadImage = (src) => {
     if (!src || typeof window === 'undefined') return Promise.resolve()
@@ -124,7 +126,7 @@ export default function InteractiveServices() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#E6DCD3] py-[clamp(80px,10vw,150px)] text-[#2F4A5E]"
+      className="relative overflow-x-clip bg-[#E6DCD3] py-[clamp(80px,10vw,150px)] text-[#2F4A5E]"
     >
       <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
         {/* Top Row: Eyebrow + Large Heading spanning columns 1-7 on desktop */}
@@ -398,7 +400,7 @@ export default function InteractiveServices() {
               </motion.div>
 
               {/* Faint caustic light overlay */}
-              {!shouldReduceMotion && (
+              {!shouldReduceMotion && isSectionVisible && (
                 <motion.div
                   aria-hidden="true"
                   animate={{

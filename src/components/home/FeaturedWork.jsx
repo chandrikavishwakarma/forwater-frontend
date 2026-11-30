@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import Reveal from '../motion/Reveal.jsx'
+import { useInViewport } from '../../lib/useInViewport.js'
 import { siteData } from '../../data/siteData.js'
 
 const EASE_OUT = [0.22, 1, 0.36, 1]
@@ -185,6 +186,7 @@ function GalleryTile({ proj, index, tile, scrollYProgress, shouldReduceMotion })
 export default function FeaturedWork() {
   const gridRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
+  const isGridVisible = useInViewport(gridRef, '100px 0px')
   const { featuredWork } = siteData
 
   const { scrollYProgress } = useScroll({
@@ -211,7 +213,7 @@ export default function FeaturedWork() {
       {/* Full-Width 12-Column Editorial Bento Gallery (no 100vw or negative margins) */}
       <div ref={gridRef} className="relative mt-12 w-full overflow-hidden px-4 md:px-6 sm:mt-16">
         {/* Subtle grid-wide animated caustic light overlay */}
-        {!shouldReduceMotion && (
+        {!shouldReduceMotion && isGridVisible && (
           <motion.div
             aria-hidden="true"
             animate={{
