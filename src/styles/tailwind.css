@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-ocean: #2F4A5E;
+  --color-seafoam: #A8C4D8;
+  --color-icy: #A8C4D8;
+  --color-foam: #F5F6F7;
+  --color-beige: #E6DCD3;
+}

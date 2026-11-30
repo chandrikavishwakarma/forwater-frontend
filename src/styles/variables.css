@@ -20,12 +20,21 @@
   --color-border: rgba(47, 74, 94, .16);
   --color-border-strong: rgba(47, 74, 94, .32);
 
-  --navy: #2F4A5E; --navy-2: #A8C4D8; --soft: #E6DCD3; --grey: #F5F6F7;
-  --teal: #A8C4D8; --aqua: #A8C4D8; --sand: #E6DCD3; --beige: #E6DCD3;
-  --slate: rgba(47, 74, 94, .82); --white: #F5F6F7; --ink: #2F4A5E;
+  --navy: #2F4A5E;
+  --navy-2: #A8C4D8;
+  --soft: #E6DCD3;
+  --grey: #F5F6F7;
+  --teal: #A8C4D8;
+  --aqua: #A8C4D8;
+  --sand: #E6DCD3;
+  --beige: #E6DCD3;
+  --slate: rgba(47, 74, 94, .82);
+  --white: #F5F6F7;
+  --ink: #2F4A5E;
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --wrap: 1240px; --gutter: clamp(20px, 5vw, 64px);
+  --wrap: 1240px;
+  --gutter: clamp(20px, 5vw, 64px);
   --sec: clamp(72px, 10vw, 150px);
   --ease: cubic-bezier(.22, 1, .36, 1);
   --nav-h: 76px;

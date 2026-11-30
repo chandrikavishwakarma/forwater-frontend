@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight, FileText } from 'lucide-react'
 import Seo from '../components/common/Seo.jsx'
-import Reveal from '../components/animations/Reveal.jsx'
-import Contours from '../components/animations/Contours.jsx'
+import PageHero from '../components/common/PageHero.jsx'
+import ClosingCTA from '../components/common/ClosingCTA.jsx'
+import Reveal from '../components/motion/Reveal.jsx'
+import WaveDivider from '../components/motion/WaveDivider.jsx'
 import { services } from '../data/siteContent.js'
 
 const TROUBLESHOOTING_GUIDES = [
@@ -51,27 +53,39 @@ const USE_AND_CARE_MANUALS = [
   },
 ]
 
-function PdfLibraryCard({ doc, variant = 'guides', delay = 0 }) {
+function PdfRow({ doc, idx, delay = 0 }) {
   return (
-    <Reveal delay={delay} y={16}>
+    <Reveal delay={delay}>
       <a
         href={doc.url}
         target="_blank"
         rel="noopener noreferrer"
-        className={`pdf-card pdf-card--${variant}`}
         aria-label={`${doc.title} — View PDF (opens in a new tab)`}
+        className="group flex items-center justify-between gap-6 border-b border-[#2F4A5E]/15 py-6 text-[#2F4A5E] no-underline transition-colors hover:text-[#2B6285] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2F4A5E]"
       >
-        <div className="pdf-card__top">
-          <span className="pdf-card__icon" aria-hidden="true">
-            <FileText size={20} strokeWidth={1.75} />
+        <div className="flex items-baseline gap-5">
+          <span className="font-serif text-[20px] text-[#2B6285]">
+            {String(idx + 1).padStart(2, '0')}
           </span>
-          <span className="pdf-card__cat">{doc.category}</span>
+          <div>
+            <span className="inline-flex items-center gap-1.5 font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#2F4A5E]/60">
+              <FileText size={12} aria-hidden="true" />
+              {doc.category}
+            </span>
+            <h3 className="mt-1 font-serif text-[clamp(24px,2.5vw,32px)] font-normal leading-[1.15] text-[#2F4A5E] transition-transform duration-300 group-hover:translate-x-2">
+              {doc.title}
+            </h3>
+          </div>
         </div>
-        <h3 className="pdf-card__title">{doc.title}</h3>
-        <div className="pdf-card__action">
-          <span>View PDF</span>
-          <ArrowUpRight size={16} className="pdf-card__arrow" aria-hidden="true" />
-        </div>
+
+        <span className="inline-flex shrink-0 items-center gap-1.5 font-sans text-[12px] font-semibold uppercase tracking-[0.12em] text-[#2F4A5E]">
+          <span className="relative border-b border-[#A8C4D8] pb-0.5">View PDF</span>
+          <ArrowUpRight
+            size={16}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          />
+        </span>
       </a>
     </Reveal>
   )
@@ -80,77 +94,163 @@ function PdfLibraryCard({ doc, variant = 'guides', delay = 0 }) {
 export default function Resources() {
   return (
     <>
-      <Seo title="Resources" description="Helpful starting points for New Hampshire well owners: free troubleshooting guides, use and care manuals, our services, and who to call when water stops." />
-      <section className="phero">
-        <Contours />
-        <video
-          className="hero__video"
-          src="/landing.mp4"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        />
-        <div className="wrap">
-          <Reveal y={30}>
-            <p className="eyebrow">Resources</p>
-            <h1 className="h-xl">Starting points for well owners.</h1>
-            <p className="lead">Guides and documents from the team will be collected here. Until then, these pages are the best places to start.</p>
-          </Reveal>
-        </div>
-      </section>
+      <Seo
+        title="Resources"
+        description="Helpful starting points for New Hampshire well owners: free troubleshooting guides, use and care manuals, our services, and who to call when water stops."
+      />
 
-      {/* Section One: Free Troubleshooting Guides */}
-      <section className="sec pdf-sec pdf-sec--guides" aria-labelledby="heading-troubleshooting-guides">
-        <div className="wrap">
-          <Reveal className="pdf-sec__head">
-            <p className="eyebrow">RESOURCES</p>
-            <h2 id="heading-troubleshooting-guides" className="h-lg">Free Troubleshooting Guides</h2>
-          </Reveal>
-          <div className="pdf-grid">
-            {TROUBLESHOOTING_GUIDES.map((doc, i) => (
-              <PdfLibraryCard key={doc.url} doc={doc} variant="guides" delay={i * 0.05} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Resources"
+        title={'Starting points\nfor well owners.'}
+        italicWord="owners"
+        intro="Guides and documents from the team will be collected here. Until then, these pages are the best places to start."
+        breadcrumb={[{ label: 'Resources' }]}
+        waveFill="#F5F6F7"
+      />
 
-      {/* Section Two: Use and Care Manuals */}
-      <section className="sec sec--grey pdf-sec pdf-sec--manuals" aria-labelledby="heading-use-care-manuals">
-        <div className="wrap">
-          <Reveal className="pdf-sec__head">
-            <h2 id="heading-use-care-manuals" className="h-lg">Use and Care Manuals</h2>
-            <p className="lead" style={{ marginTop: 14 }}>Documents for troubleshooting and maintenance.</p>
-          </Reveal>
-          <div className="pdf-grid">
-            {USE_AND_CARE_MANUALS.map((doc, i) => (
-              <PdfLibraryCard key={doc.url} doc={doc} variant="manuals" delay={i * 0.05} />
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Section 1: Free Troubleshooting Guides (Asymmetrical Split) */}
+      <section
+        className="bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]"
+        aria-labelledby="heading-troubleshooting-guides"
+      >
+        <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+              <p className="mb-4 flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2F4A5E]">
+                <span className="h-px w-8 bg-[#A8C4D8]" aria-hidden="true" />
+                <span>Resources</span>
+              </p>
+              <h2
+                id="heading-troubleshooting-guides"
+                className="font-serif text-[clamp(30px,3.8vw,50px)] font-normal leading-[1.08] text-[#2F4A5E]"
+              >
+                Free Troubleshooting Guides
+              </h2>
+              <p className="mt-4 max-w-[40ch] font-sans text-[16px] leading-[1.7] text-[#2F4A5E]/80">
+                Practical PDF field notes prepared by our technicians for low pressure, pump checks,
+                well types, and site readiness.
+              </p>
+            </Reveal>
 
-      {/* Existing Starting Points Section */}
-      <section className="sec">
-        <div className="wrap">
-          <Reveal delay={0.06}>
-            <div className="cards">
-              <Link to="/no-water-or-pressure"><h3>Out of water?</h3><p>Signs of a problem and the steps to take while you wait for help.</p><span className="more">Read more <ArrowRight size={15} /></span></Link>
-              {services.filter((s) => !s.to).slice(0, 2).map((s) => (
-                <Link key={s.id} to={`/services#${s.id}`}><h3>{s.title}</h3><p>{s.short}</p><span className="more">Read more <ArrowRight size={15} /></span></Link>
+            <div className="border-t border-[#2F4A5E]/15 lg:col-span-7">
+              {TROUBLESHOOTING_GUIDES.map((doc, i) => (
+                <PdfRow key={doc.url} doc={doc} idx={i} delay={i * 0.05} />
               ))}
-              <Link to="/services#testing-filtration"><h3>Testing your water</h3><p>Talk to the team about water testing and filtration options.</p><span className="more">Read more <ArrowRight size={15} /></span></Link>
-              <Link to="/history"><h3>About the company</h3><p>Who we are and where we've worked since {1936}.</p><span className="more">Read more <ArrowRight size={15} /></span></Link>
-              <Link to="/contact"><h3>Ask a question</h3><p>Can't find what you need? Send us a note.</p><span className="more">Contact <ArrowRight size={15} /></span></Link>
             </div>
-          </Reveal>
-          {/* <Reveal delay={0.16}>
-            <p className="note" style={{ marginTop: 36 }}>Content note for the team: add articles, PDFs and links to <code>src/pages/Resources.jsx</code> as they are confirmed.</p>
-          </Reveal> */}
+          </div>
         </div>
       </section>
+
+      <WaveDivider inline bg="#F5F6F7" fill="#E6DCD3" />
+
+      {/* Section 2: Use and Care Manuals */}
+      <section
+        className="bg-[#E6DCD3] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]"
+        aria-labelledby="heading-use-care-manuals"
+      >
+        <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
+            <Reveal className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+              <p className="mb-4 flex items-center gap-3 font-sans text-[12px] font-semibold uppercase tracking-[0.18em] text-[#2F4A5E]">
+                <span className="h-px w-8 bg-[#2F4A5E]/40" aria-hidden="true" />
+                <span>System Documentation</span>
+              </p>
+              <h2
+                id="heading-use-care-manuals"
+                className="font-serif text-[clamp(30px,3.8vw,50px)] font-normal leading-[1.08] text-[#2F4A5E]"
+              >
+                Use and Care Manuals
+              </h2>
+              <p className="mt-4 max-w-[40ch] font-sans text-[16px] leading-[1.7] text-[#2F4A5E]/80">
+                Documents for troubleshooting and maintenance.
+              </p>
+            </Reveal>
+
+            <div className="border-t border-[#2F4A5E]/15 lg:col-span-7">
+              {USE_AND_CARE_MANUALS.map((doc, i) => (
+                <PdfRow key={doc.url} doc={doc} idx={i} delay={i * 0.05} />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <WaveDivider inline bg="#E6DCD3" fill="#F5F6F7" flip />
+
+      {/* Section 3: Helpful Links Across the Site */}
+      <section className="bg-[#F5F6F7] py-[clamp(72px,9vw,132px)] text-[#2F4A5E]">
+        <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,64px)]">
+          <Reveal className="mb-10">
+            <h2 className="font-serif text-[clamp(28px,3.2vw,42px)] font-normal text-[#2F4A5E]">
+              Explore more resources
+            </h2>
+          </Reveal>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                to: '/no-water-or-pressure',
+                title: 'Out of water?',
+                text: 'Signs of a problem and the steps to take while you wait for help.',
+                cta: 'Read more',
+              },
+              ...services
+                .filter((s) => !s.to)
+                .slice(0, 2)
+                .map((s) => ({
+                  to: `/services#${s.id}`,
+                  title: s.title,
+                  text: s.short,
+                  cta: 'Read more',
+                })),
+              {
+                to: '/services#testing-filtration',
+                title: 'Testing your water',
+                text: 'Talk to the team about water testing and filtration options.',
+                cta: 'Read more',
+              },
+              {
+                to: '/history',
+                title: 'About the company',
+                text: "Who we are and where we've worked since 1936.",
+                cta: 'Read more',
+              },
+              {
+                to: '/contact',
+                title: 'Ask a question',
+                text: "Can't find what you need? Send us a note.",
+                cta: 'Contact',
+              },
+            ].map((item, idx) => (
+              <Reveal key={item.title} delay={idx * 0.05}>
+                <Link
+                  to={item.to}
+                  className="group flex h-full flex-col justify-between rounded-3xl border border-[#2F4A5E]/12 bg-white p-7 text-[#2F4A5E] no-underline transition-all duration-300 hover:border-[#A8C4D8] hover:shadow-[0_14px_34px_rgba(47,74,94,0.08)]"
+                >
+                  <div>
+                    <h3 className="font-serif text-[26px] font-normal text-[#2F4A5E]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2.5 font-sans text-[15px] leading-[1.65] text-[#2F4A5E]/80">
+                      {item.text}
+                    </p>
+                  </div>
+                  <span className="mt-6 inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-[#2B6285]">
+                    <span>{item.cta}</span>
+                    <ArrowRight
+                      size={14}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                    />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ClosingCTA topBg="#F5F6F7" />
     </>
   )
 }

@@ -1,63 +1,66 @@
-*,
-*::before,
-*::after {
-    box-sizing: border-box
-}
+@layer base {
 
-html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%
-}
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box
+    }
 
-body {
-    margin: 0;
-    font-family: var(--sans);
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--ink);
-    background: var(--soft);
-    -webkit-font-smoothing: antialiased
-}
+    html {
+        scroll-behavior: auto;
+        -webkit-text-size-adjust: 100%
+    }
 
-img,
-svg {
-    max-width: 100%;
-    display: block
-}
+    body {
+        margin: 0;
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.65;
+        color: var(--ink);
+        background: var(--soft);
+        -webkit-font-smoothing: antialiased
+    }
 
-a {
-    color: inherit
-}
+    img,
+    svg {
+        max-width: 100%;
+        display: block
+    }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-    font-family: var(--serif);
-    font-weight: 400;
-    margin: 0;
-    line-height: 1.08;
-    letter-spacing: -.01em;
-    color: var(--ink)
-}
+    a {
+        color: inherit
+    }
 
-button,
-input,
-optgroup,
-select,
-textarea {
-    font-family: inherit
-}
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--serif);
+        font-weight: 400;
+        margin: 0;
+        line-height: 1.08;
+        letter-spacing: -.01em;
+        color: var(--ink)
+    }
 
-p {
-    margin: 0
-}
+    button,
+    input,
+    optgroup,
+    select,
+    textarea {
+        font-family: inherit
+    }
 
-:focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px
+    p {
+        margin: 0
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px
+    }
 }
 
 .skip {
@@ -809,8 +812,8 @@ p {
     color: var(--ink)
 }
 
-.phero > .wrap,
-.notfound > .wrap {
+.phero>.wrap,
+.notfound>.wrap {
     z-index: 1
 }
 
@@ -1919,7 +1922,7 @@ p {
     gap: clamp(18px, 2.4vw, 28px);
 }
 
-.pdf-grid > * {
+.pdf-grid>* {
     display: flex;
 }
 
