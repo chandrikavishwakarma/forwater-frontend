@@ -27,7 +27,7 @@ export default function Navbar() {
   }, [pathname, isMoreActive])
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24)
+    const on = () => setScrolled(window.scrollY > 20)
     on(); window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
   }, [])
